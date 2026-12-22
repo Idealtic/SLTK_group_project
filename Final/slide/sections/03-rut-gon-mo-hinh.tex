@@ -9,7 +9,7 @@
     \item \textbf{Quy tắc loại lùi ($\alpha = 5\%$):} Ở mỗi bước, loại biến có $|t_0| \le t_{0.025}(n-p)$ nhỏ nhất và ước lượng lại mô hình.
     \item \textbf{Lộ trình $9$ bước:} Lần lượt loại \texttt{Knee}, \texttt{Height}, \texttt{Chest}, \texttt{Ankle}, \texttt{Biceps}, \texttt{Hip}, \texttt{Thigh}, \texttt{Age}, \texttt{Neck}.
     \item \textbf{Mô hình dừng ($k = 4$):} Giữ lại \texttt{Weight}, \texttt{Abdomen}, \texttt{Forearm} và \texttt{Wrist}, đều thỏa $|t_0| > t_{0.025}(242) = 1.9698$.
-    \item \textbf{Hiệu quả:} Vượt trội hồi quy đơn \texttt{Abdomen} ($R^2_{\text{adj}}$ tăng $7.03\%$) và chỉ kém mô hình $13$ biến $0.31\%$ dù giảm $9$ biến đo.
+    \item \textbf{Hiệu quả:} Vượt trội hồi quy đơn \texttt{Abdomen} ($R^2_{\text{adj}}$ tăng $0.0703$) và chỉ kém mô hình $13$ biến $0.0031$ dù giảm $9$ biến đo.
 \end{itemize}
 \end{column}
 \begin{column}{0.52\textwidth}
@@ -47,7 +47,7 @@ Bội đầy đủ           & 13 & 0.7428 & 0.7284 & 4.311 & 51.75 \\
 \setlength{\itemsep}{3pt}
 \begin{itemize}
     \item $H_0: \beta_{\text{Weight}} = \beta_{\text{Abdomen}} = \beta_{\text{Forearm}} = \beta_{\text{Wrist}} = 0$.
-    \item Thống kê $f_0 = \dfrac{3071.21}{18.80} = 163.3691$.
+    \item Thống kê $f_0 = \dfrac{\mathrm{MSR}}{\mathrm{MSE}} = \dfrac{3071.2080}{18.7992} = 163.3691$.
     \item Ngưỡng tới hạn $f_{0.05}(4, 242) = 2.4089$.
     \item \textbf{Kết luận:} $f_0 > 2.4089 \Rightarrow$ bác bỏ $H_0$, mô hình $4$ biến có ý nghĩa thống kê rất cao.
 \end{itemize}
@@ -71,7 +71,7 @@ Tổng    & 16834.24 & 246 & & \\
 \raggedright
 \vspace{4pt}
 \begin{itemize}
-    \item Sai số chuẩn ước lượng $s = \sqrt{18.80} = 4.3358\%$, rất sát mô hình đầy đủ ($4.3111\%$).
+    \item Sai số chuẩn ước lượng $s = \sqrt{\mathrm{MSE}} = \sqrt{18.7992} = 4.3358\%$, rất sát mô hình đầy đủ ($4.3111\%$).
 \end{itemize}
 \end{block}
 \end{column}

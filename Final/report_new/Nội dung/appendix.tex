@@ -47,6 +47,6 @@ Cao Văn Phú & 202419087 & Thành viên & Thực hiện Backward Elimination; t
 \subsection*{B. Mã nguồn và cách chạy lại}
 \begin{itemize}
     \item Toàn bộ tính toán nằm trong tệp \nolinkurl{multiple_regression_bodyfat.py} đặt cùng cấp với \texttt{bodyfat.csv}.
-    \item Các phép toán ma trận, nghịch đảo bằng khử Gauss--Jordan, ước lượng LSE, ANOVA, kiểm định $t$, $\mathrm{VIF}$, KTC và khoảng dự báo đều được lập trình thủ công; \texttt{scipy.stats} chỉ dùng tra phân vị tới hạn và kết quả được kiểm chứng chéo với \nolinkurl{numpy.linalg.lstsq} (sai số tối đa $\le 2.21 \times 10^{-10}$).
+    \item Các phép toán ma trận, nghịch đảo bằng khử Gauss--Jordan, ước lượng LSE, ANOVA, kiểm định $t$, $\mathrm{VIF}$, KTC và khoảng dự báo đều được lập trình thủ công; \texttt{scipy.stats} chỉ dùng tra phân vị tới hạn và kết quả được kiểm chứng chéo với \nolinkurl{numpy.linalg.lstsq} (sai số tối đa $\approx 2.21 \times 10^{-10}$).
     \item Chạy \texttt{python multiple\_regression\_bodyfat.py} tại thư mục \texttt{Final/} để sinh lại kết quả trong \nolinkurl{outputs/}.
 \end{itemize}
