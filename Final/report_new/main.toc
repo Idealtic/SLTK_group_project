@@ -1,0 +1,26 @@
+\contentsline {section}{\numberline {1}Tổng quan bài toán và bộ dữ liệu}{6}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Đặt vấn đề và mục tiêu}{6}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Nguồn gốc và mô tả bộ dữ liệu}{6}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Kiểm tra và làm sạch dữ liệu}{7}{subsection.1.3}%
+\contentsline {subsection}{\numberline {1.4}Thống kê mô tả và ma trận tương quan mẫu}{9}{subsection.1.4}%
+\contentsline {section}{\numberline {2}Cơ sở lý thuyết hồi quy tuyến tính bội}{11}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Mô hình và biểu diễn ma trận}{11}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Hệ thống giả thiết}{11}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Ước lượng bình phương cực tiểu và tính chất}{11}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Kiểm định ý nghĩa mô hình, hệ số riêng và độ phù hợp}{12}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}Đa cộng tuyến và kiểm định ý nghĩa từng phần}{13}{subsection.2.5}%
+\contentsline {subsection}{\numberline {2.6}Khoảng tin cậy và khoảng dự báo}{13}{subsection.2.6}%
+\contentsline {subsection}{\numberline {2.7}Chẩn đoán phần dư và kiểm tra giả thiết}{14}{subsection.2.7}%
+\contentsline {section}{\numberline {3}Mô hình hồi quy bội đầy đủ và chẩn đoán đa cộng tuyến}{15}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Ước lượng và kiểm định ý nghĩa toàn mô hình}{15}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Kiểm định từng phần và chẩn đoán đa cộng tuyến}{16}{subsection.3.2}%
+\contentsline {section}{\numberline {4}Rút gọn mô hình, dự báo và kiểm tra giả thiết}{18}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Lựa chọn mô hình rút gọn}{18}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Kiểm định từng phần và so sánh các mô hình}{19}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Phương trình và diễn giải mô hình rút gọn tối ưu}{20}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Ứng dụng dự báo kèm khoảng tin cậy và khoảng dự báo}{21}{subsection.4.4}%
+\contentsline {subsection}{\numberline {4.5}Kiểm tra các giả thiết của mô hình hồi quy}{22}{subsection.4.5}%
+\contentsline {section}{\numberline {5}Kết luận và hạn chế}{24}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Kết luận chính}{24}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Hạn chế và hướng mở rộng}{24}{subsection.5.2}%
+\contentsline {section}{Phụ lục: Phân công và mã nguồn}{26}{section*.19}%

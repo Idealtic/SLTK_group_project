@@ -1,0 +1,5 @@
+\xpg@aux {}{vietnamese}
+\beamer@sectionintoc {1}{Bài toán và dữ liệu}{3}{0}{1}
+\beamer@sectionintoc {2}{Mô hình đầy đủ và đa cộng tuyến}{6}{0}{2}
+\beamer@sectionintoc {3}{Rút gọn và diễn giải mô hình}{11}{0}{3}
+\beamer@sectionintoc {4}{Kiểm tra giả thiết, dự báo và kết luận}{15}{0}{4}

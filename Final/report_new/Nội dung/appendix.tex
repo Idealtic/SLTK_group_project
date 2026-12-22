@@ -1,0 +1,52 @@
+\begin{thebibliography}{9}
+
+\bibitem{thuy2026}
+Nguyễn Thị Thu Thuỷ (2026), \textit{Bài giảng Suy luận thống kê (MI3031) — Chương 4: Hồi quy và Tương quan}, Khoa Toán -- Tin, Đại học Bách khoa Hà Nội.
+
+\bibitem{montgomery2021}
+D. C. Montgomery, E. A. Peck, and G. G. Vining (2021), \textit{Introduction to Linear Regression Analysis}, 6th ed., John Wiley \& Sons.
+
+\bibitem{kutner2005}
+M. H. Kutner, C. J. Nachtsheim, J. Neter, and W. Li (2005), \textit{Applied Linear Statistical Models}, 5th ed., McGraw-Hill/Irwin.
+
+\bibitem{siri1956}
+W. E. Siri (1956), ``Gross composition of the body'', in \textit{Advances in Biological and Medical Physics}, Vol. 4, pp. 239--280, Academic Press.
+
+\bibitem{penrose1985}
+K. W. Penrose, A. G. Nelson, and A. G. Fisher (1985), ``Generalized body composition prediction equation for men using simple measurement techniques'', \textit{Medicine and Science in Sports and Exercise}, 17(2), p. 189.
+
+\bibitem{johnson1996}
+R. W. Johnson (1996), ``Fitting percentage of body fat to simple body measurements'', \textit{Journal of Statistics Education}, 4(1), DOI: 10.1080/10691898.1996.11910505.
+
+\bibitem{kaggle}
+Fedesoriano (2021), \textit{Body Fat Prediction Dataset}, Kaggle: \url{https://www.kaggle.com/datasets/fedesoriano/body-fat-prediction-dataset}.
+
+\end{thebibliography}
+
+\clearpage
+\phantomsection
+\section*{Phụ lục: Phân công và mã nguồn}
+\addcontentsline{toc}{section}{Phụ lục: Phân công và mã nguồn}
+
+\subsection*{A. Phân công công việc}
+\begin{table}[H]
+\centering
+\small
+\caption{Bảng phân công nhiệm vụ và mức độ đóng góp của Nhóm 5}
+\begin{tabular}{L{3.1cm} C{2.0cm} C{2.0cm} L{6.2cm} C{1.5cm}}
+\toprule
+\textbf{Thành viên} & \textbf{MSSV} & \textbf{Vai trò} & \textbf{Nhiệm vụ chính} & \textbf{Đóng góp} \\
+\midrule
+Phạm Minh Hoàng & 202419061 & Thành viên & Kiểm tra và làm sạch dữ liệu; lập trình mô-đun tính toán LSE, ANOVA, kiểm định $t$, $\mathrm{VIF}$ và Nested $F$-test; kiểm chứng chéo với NumPy; hoàn thiện Báo cáo \LaTeX. & 50\% \\
+\midrule
+Cao Văn Phú & 202419087 & Thành viên & Thực hiện Backward Elimination; lập trình tính KTC và khoảng dự báo; trực quan hóa 6 biểu đồ phân tích phần dư; biên soạn và hiệu chỉnh Slide thuyết trình. & 50\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{B. Kiến trúc mã nguồn và hướng dẫn chạy lại}
+\begin{itemize}
+    \item Toàn bộ tính toán được đóng gói trong tệp duy nhất \nolinkurl{multiple_regression_bodyfat.py} đặt cùng cấp với tệp dữ liệu \texttt{bodyfat.csv}, chạy trên môi trường Anaconda \nolinkurl{sltk_project}.
+    \item \textbf{Phương pháp cài đặt:} Các phép nhân ma trận, chuyển vị, nghịch đảo $(\bfsy{X}^\top \bfsy{X})^{-1}$ bằng khử Gauss--Jordan có chọn phần tử trụ, ước lượng LSE, bảng ANOVA, kiểm định $t$, $\mathrm{VIF}_j$, Nested $F$-test, khoảng tin cậy và khoảng dự báo đều được lập trình thủ công. Thư viện \texttt{scipy.stats} chỉ dùng tra phân vị tới hạn; kết quả cuối được kiểm chứng chéo tự động với \nolinkurl{numpy.linalg.lstsq} (sai số tuyệt đối tối đa $\le 2.21 \times 10^{-10}$).
+    \item \textbf{Lệnh thực thi:} Chạy \texttt{python multiple\_regression\_bodyfat.py} tại thư mục \texttt{Final/} để tự động sinh lại các bảng số liệu (\nolinkurl{outputs/results.json}, \nolinkurl{outputs/summary_tables.txt}) và 6 hình ảnh trong \nolinkurl{outputs/figures/}.
+\end{itemize}

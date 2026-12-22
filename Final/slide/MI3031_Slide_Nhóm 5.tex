@@ -1,0 +1,56 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usepackage{polyglossia}
+\setmainlanguage{vietnamese}
+
+\usepackage{amsmath,amssymb,xcolor,multicol,booktabs,array,graphicx,tikz,bm}
+\usepackage{HHU_beamer}
+\setbeamerfont{section in toc}{size=\Large,series=\bfseries}
+\setbeamerfont{section in toc shaded}{size=\Large,series=\mdseries}
+\graphicspath{{pic/}{../outputs/figures/}}
+
+\author[Nhóm 5]{Nhóm 5: Phạm Minh Hoàng - 202419061 \quad Cao Văn Phú - 202419087\\[3pt] GVHD: PGS.TS Nguyễn Thị Thu Thuỷ}
+\title[MI3031, Nhóm 5]{Phân tích mối quan hệ giữa tỷ lệ mỡ cơ thể\\ và các chỉ số nhân trắc học}
+\institute[FaMI, HUST]{
+  Khoa Toán - Tin, Đại học Bách khoa Hà Nội
+}
+\date{Hà Nội, 12/2026}
+
+\newcommand{\bfsy}[1]{\boldsymbol{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\begin{document}
+
+{\usebackgroundtemplate{\includegraphics{pic/FAMI_background.pdf}}
+\begin{frame}[plain]
+    \titlepage
+    \begin{figure}[htpb]
+        \begin{center}
+            \includegraphics[height=0.22\textheight]{pic/fami_logo.png}\hspace{0.7cm}%
+            \includegraphics[height=0.22\textheight]{pic/hust_logo.png}
+        \end{center}
+    \end{figure}
+\end{frame}
+}
+
+\begin{frame}{Nội dung trình bày}
+    \tableofcontents
+\end{frame}
+
+\input{sections/01-du-lieu}
+\input{sections/02-mo-hinh-day-du}
+\input{sections/03-rut-gon-mo-hinh}
+\input{sections/04-chan-doan-du-bao-ket-luan}
+
+\begin{frame}{Tài liệu tham khảo}
+    \footnotesize
+    \begin{thebibliography}{9}
+        \bibitem{thuy2026} Nguyễn Thị Thu Thuỷ (2026). \emph{Bài giảng Suy luận thống kê MI3031, Chương 4: Hồi quy và Tương quan}. Khoa Toán - Tin, ĐHBK Hà Nội.
+        \bibitem{montgomery2021} D. C. Montgomery, E. A. Peck, G. G. Vining (2021). \emph{Introduction to Linear Regression Analysis}, 6th ed. Wiley.
+        \bibitem{kutner2005} M. H. Kutner, C. J. Nachtsheim, J. Neter, W. Li (2005). \emph{Applied Linear Statistical Models}, 5th ed. McGraw-Hill.
+        \bibitem{siri1956} W. E. Siri (1956). Gross composition of the body. \emph{Adv. Biol. Med. Phys.}, 4, tr. 239 đến 280.
+        \bibitem{johnson1996} K. W. Penrose, A. G. Nelson, A. G. Fisher (1985), R. W. Johnson (1996). Body Fat Prediction Dataset, \emph{J. Statistics Education}, 4(1), Kaggle: \nolinkurl{fedesoriano/body-fat-prediction-dataset}.
+    \end{thebibliography}
+\end{frame}
+
+\end{document}

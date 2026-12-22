@@ -1,0 +1,169 @@
+\documentclass[a4paper, 12pt]{article}
+\usepackage[left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm]{geometry}
+\usepackage[utf8]{vietnam}
+\usepackage{lmodern}
+\usepackage{comment}
+\usepackage{dirtree}
+\usepackage[svgnames]{xcolor}
+
+\definecolor{directorycolor}{HTML}{2e5e85}
+\definecolor{filecolor}{HTML}{2E8B57}
+\definecolor{commentcolor}{gray}{0.4}
+\renewcommand{\DTstyle}{\color{black}\bfseries\small}
+
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage{xltabular}
+\usepackage{ragged2e}
+\usepackage{multicol}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{indentfirst}
+\usepackage{enumitem}
+\usepackage{tasks}
+\usepackage{mathtools, amssymb, amsthm, bm}
+\usepackage{tcolorbox}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage[export]{adjustbox}
+
+\graphicspath{{../outputs/figures/}}
+\AtBeginDocument{\renewcommand{\refname}{Tài liệu tham khảo}}
+
+\newcolumntype{C}[1]{>{\Centering\arraybackslash}m{#1}}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}m{#1}}
+\newcolumntype{R}[1]{>{\RaggedLeft\arraybackslash}m{#1}}
+
+\newcommand{\hi}[1]{\textbf{\textcolor{FamiBlue}{#1}}}
+\newcommand{\red}[1]{\textcolor{HustRed}{\bf#1}}
+\newcommand{\bfsy}[1]{\boldsymbol{#1}}
+\renewcommand{\labelitemiii}{$+$}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{1pt}
+\setlength{\headheight}{15.5pt}
+\rhead{\sffamily\itshape MI3031 -- Phân tích tỷ lệ mỡ cơ thể}
+\lhead{\sffamily\itshape Nhóm 5}
+\cfoot{\large\thepage}
+
+\definecolor{fami}{RGB}{1,90,143}
+\definecolor{sami}{RGB}{1,90,143}
+\definecolor{FamiBlue}{RGB}{2,105,171}
+\definecolor{HustRed}{RGB}{206,22,40}
+
+\pgfdeclareimage[height=0.065\paperheight]{fami}{fami.png}
+\renewcommand{\ttdefault}{lmtt}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+
+\usepackage[explicit]{titlesec}
+\titleformat{\section}[hang]
+{\bfseries}
+{\filright
+\begin{tikzpicture}[baseline]
+\node[
+font=\Large\sffamily, color=white, minimum size=1cm,
+align=center, regular polygon, fill = sami, regular polygon sides = 6, shape border rotate=30, anchor=base
+]{\thesection};
+\end{tikzpicture}
+}
+{7.5pt}
+{\begin{tikzpicture}[baseline]
+ \node[inner sep=7.5pt, minimum size=1cm, text width=0.84\textwidth,
+    align=left, font=\LARGE\bfseries, color=sami, anchor=base, rectangle, rounded corners=2.5mm]
+    {#1};
+\end{tikzpicture}}
+
+\definecolor{defi_title_back}{RGB}{18, 153, 196}
+\definecolor{defi_col_back}{RGB}{231, 246, 251}
+\definecolor{theo_title_back}{RGB}{26, 105, 61}
+\definecolor{theo_col_back}{RGB}{208, 237, 219}
+
+\newenvironment{block}[1]
+{
+\begin{tcolorbox}[%
+      colback=white,
+      colframe=sami,
+      arc=3mm,
+      title={\textbf{\sffamily#1}},
+      colbacktitle = white,
+      coltitle=sami,
+      fonttitle=\bfseries,
+      boxrule=2pt,
+      detach title,
+      before upper={\tcbtitle\vskip5pt\par}
+    ]
+    \begin{minipage}{\textwidth}}
+{\end{minipage}
+\end{tcolorbox}}
+
+\renewcommand\thesubfigure{\arabic{subfigure}}
+\captionsetup[subfigure]{%
+  labelformat=simple,
+  labelsep=period
+}
+
+\setlength{\parindent}{0.5cm}
+\setlength{\tabcolsep}{3.5pt}
+
+\let\origincludegraphics\includegraphics
+\renewcommand{\includegraphics}[2][]{\origincludegraphics[#1,max height=0.72\textheight]{#2}}
+\everymath{\displaystyle}
+
+\begin{document}
+\begin{tikzpicture}[overlay, remember picture, shift=(current page.north west), x={(current page.north east)}, y={(current page.south west)}]
+\fill[sami, fill opacity =0.75] (0.8,0)-|(0,0.25);
+\fill[sami, fill opacity =0.75] (0,0.95)--(0.7,0.75)--(1,0.8)--(1,1)-|cycle;
+\node[right] at (0.45,0.15) {\origincludegraphics[width=10cm]{logotile.png}};
+\node at (current page.north east)[below right, xshift = -0.4785\paperwidth, yshift = -0.195\paperheight, align = left, color=FamiBlue, font=\sffamily, scale=1.15]{\large \textbf{KHOA TOÁN - TIN}\\[1pt]Faculty of Mathematics and Informatics};
+\node[xshift=-0.52\paperwidth, yshift=-0.22\paperheight] at (current page.north east) {\pgfuseimage{fami}};
+\node[scale=1.85, font=\bfseries, color=sami] at (0.5,0.285) {BÁO CÁO CUỐI KỲ};
+\node[scale=1.65, font=\bfseries, color=sami] at (0.5,0.355) {SUY LUẬN THỐNG KÊ};
+\node[scale=1.18, align=center, color=sami, font=\bfseries] at (0.5,0.445) {PHÂN TÍCH MỐI QUAN HỆ GIỮA TỶ LỆ MỠ CƠ THỂ\\[0.15cm] VÀ CÁC CHỈ SỐ NHÂN TRẮC HỌC};
+\node[below, scale=1.22] at (0.5,0.53) {
+\begin{tabular}{lll}
+\textbf{Giảng viên hướng dẫn:} & PGS.TS Nguyễn Thị Thu Thuỷ & \\[1ex]
+\textbf{Nhóm:} & 5 & \\[1ex]
+\textbf{Các thành viên:} & Phạm Minh Hoàng & 202419061 \\
+& Cao Văn Phú & 202419087
+\end{tabular}
+};
+\node[white,anchor=base] at (0.5,0.95) {\Large{\textbf{Hà Nội, 12/2026}}};
+\end{tikzpicture}
+
+\thispagestyle{empty}
+\newpage
+
+\renewcommand{\baselinestretch}{1.18}\selectfont
+\input{Nội dung/ch00_loi_mo_dau}
+
+\thispagestyle{empty}
+\tableofcontents
+\newpage
+\thispagestyle{empty}
+\listoffigures
+\newpage
+\thispagestyle{empty}
+\listoftables
+\newpage
+
+\input{Nội dung/ch01_du_lieu}
+\newpage
+\input{Nội dung/ch02_ly_thuyet}
+\newpage
+\input{Nội dung/ch03_mo_hinh_day_du}
+\newpage
+\input{Nội dung/ch04_rut_gon_chan_doan_du_bao}
+\newpage
+\input{Nội dung/ch05_ket_luan}
+\newpage
+\input{Nội dung/appendix}
+
+\end{document}

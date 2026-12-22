@@ -1,0 +1,96 @@
+\section{Mô hình hồi quy bội đầy đủ và chẩn đoán đa cộng tuyến}
+
+\subsection{Ước lượng và kiểm định ý nghĩa toàn mô hình}
+\begin{itemize}
+    \item \textbf{Quy trình tính toán các thành phần của mô hình đầy đủ ($n = 247, k = 13, p = 14$):}
+    \begin{enumerate}
+        \item Lập ma trận thiết kế $\bfsy{X} \in \mathbb{R}^{247 \times 14}$ (cột đầu toàn $1$ cùng $13$ chỉ số nhân trắc) và vector $\bfsy{y} \in \mathbb{R}^{247 \times 1}$ của biến \texttt{BodyFat}.
+        \item Tính $\bfsy{X}^\top \bfsy{X}$, $\bfsy{X}^\top \bfsy{y}$ và tìm ma trận nghịch đảo $\bfsy{C} = (\bfsy{X}^\top \bfsy{X})^{-1}$ bằng phương pháp khử Gauss--Jordan có chọn phần tử trụ.
+        \item Tính vector ước lượng $\hat{\bfsy{\beta}} = \bfsy{C}\bfsy{X}^\top \bfsy{y}$, suy ra giá trị dự báo $\hat{\bfsy{y}} = \bfsy{X}\hat{\bfsy{\beta}}$ và phần dư $\bfsy{e} = \bfsy{y} - \hat{\bfsy{y}}$.
+        \item Tính các tổng bình phương $\mathrm{SST}$, $\mathrm{SSR}$, $\mathrm{SSE}$, phương sai ước lượng $s^2 = \mathrm{MSE} = \mathrm{SSE}/233$, các chỉ số $R^2$, $R^2_{\text{adj}}$, thống kê $f_0$, sai số chuẩn $\operatorname{se}(\hat{\beta}_j) = \sqrt{s^2 C_{jj}}$, $t_0$ và $\mathrm{VIF}_j$.
+    \end{enumerate}
+    \item \textbf{Phương trình hồi quy tuyến tính thực nghiệm đầy đủ 13 biến:}
+    \begin{align*}
+        \widehat{\text{BodyFat}} = -17.3768 &+ 0.0549\,\text{Age} - 0.0888\,\text{Weight} - 0.0474\,\text{Height} \\
+        &- 0.4627\,\text{Neck} - 0.0351\,\text{Chest} + 0.9745\,\text{Abdomen} \\
+        &- 0.2218\,\text{Hip} + 0.2138\,\text{Thigh} + 0.0148\,\text{Knee} \\
+        &+ 0.1833\,\text{Ankle} + 0.2075\,\text{Biceps} + 0.4352\,\text{Forearm} - 1.6632\,\text{Wrist}
+    \end{align*}
+    \item Kết quả phân tích phương sai tổng hợp trong Bảng~\ref{tab:anova_full}:
+    \begin{itemize}
+        \item $R^2 = 0.742764$: $13$ biến nhân trắc giải thích được $74.28\%$ tổng biến thiên của \texttt{BodyFat}.
+        \item Hệ số tương quan bội $R = 0.861837$; hệ số xác định hiệu chỉnh $R^2_{\text{adj}} = 0.728412$.
+        \item Sai số chuẩn ước lượng của mô hình: $s = \sqrt{\mathrm{MSE}} = \sqrt{18.5853} = 4.3111\%$.
+    \end{itemize}
+    \item \textbf{Kiểm định $F$ ý nghĩa toàn mô hình ($\alpha = 0.05$):}
+    \begin{itemize}
+        \item Giả thuyết: $H_0: \beta_1 = \beta_2 = \dots = \beta_{13} = 0$; $H_1:$ tồn tại ít nhất một $\beta_j \neq 0$.
+        \item Giá trị quan sát $f_0 = \frac{961.8356}{18.5853} = 51.7525$.
+        \item Giá trị tới hạn $f_{0.05}(13, 233) = 1.7623$, miền bác bỏ $W_{0.05} = (1.7623;\,+\infty)$.
+        \item \textbf{Kết luận:} Vì $f_0 = 51.7525 > 1.7623$, bác bỏ $H_0$. Mô hình hồi quy bội $13$ biến có ý nghĩa thống kê rất cao.
+    \end{itemize}
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Bảng phân tích phương sai (ANOVA) mô hình hồi quy bội đầy đủ ($k = 13$, $n = 247$)}
+\label{tab:anova_full}
+\begin{tabular}{L{3.2cm} R{2.8cm} C{2.2cm} R{2.8cm} R{2.4cm}}
+\toprule
+\textbf{Nguồn biến thiên} & \textbf{Tổng bình phương} & \textbf{Bậc tự do} & \textbf{Trung bình BP} & \textbf{Thống kê $f_0$} \\
+\midrule
+Hồi quy & 12503.8630 & 13 & 961.8356 & 51.7525 \\
+Sai số  & 4330.3743  & 233 & 18.5853 & \\
+\midrule
+Tổng    & 16834.2373 & 246 & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Kiểm định từng phần và chẩn đoán đa cộng tuyến}
+\begin{itemize}
+    \item Bảng~\ref{tab:full_coefs} và Hình~\ref{fig:full_t_vif} trình bày chi tiết ước lượng LSE, kiểm định $t$ từng phần (với ngưỡng tới hạn $t_{0.025}(233) = 1.9702$), khoảng tin cậy $95\%$ và $\mathrm{VIF}$ của toàn bộ $13$ biến.
+    \item \textbf{Kết quả kiểm định từng phần:} Chỉ có $3/13$ biến có ý nghĩa thống kê riêng lẻ ở mức $5\%$ là \texttt{Abdomen} ($t_0 = 10.6727$), \texttt{Wrist} ($t_0 = -3.0752$) và \texttt{Forearm} ($t_0 = 2.1778$). Mười biến còn lại đều có $|t_0| \le 1.9702$.
+    \item \textbf{Chẩn đoán đa cộng tuyến:} Kết quả tính $\mathrm{VIF}$ lý giải rõ nghịch lý trên:
+    \begin{itemize}
+        \item $4$ biến có $\mathrm{VIF} > 10$ (đa cộng tuyến nghiêm trọng): \texttt{Weight} ($\mathrm{VIF} = 43.693$), \texttt{Hip} ($14.298$), \texttt{Abdomen} ($12.640$) và \texttt{Chest} ($10.095$).
+        \item Biến \texttt{Thigh} có $\mathrm{VIF} = 7.743 > 5$ (đa cộng tuyến mức trung bình--cao).
+        \item Do thông tin giữa cân nặng và các chu vi chồng lặp mạnh, ma trận $(\bfsy{X}^\top \bfsy{X})^{-1}$ có các phần tử đường chéo $C_{jj}$ lớn, làm phình $\operatorname{se}(\hat{\beta}_j)$, thu nhỏ $|t_0|$ và làm biến động dấu hệ số (như \texttt{Chest}, \texttt{Hip}, \texttt{Height} mang dấu âm dù tương quan đơn dương hoặc gần $0$).
+    \end{itemize}
+    \item Vì vậy, mô hình $13$ biến dư thừa tham số và cần thực hiện quy trình loại biến để thu gọn mô hình.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Ước lượng LSE, kiểm định $t$, KTC $95\%$ và $\mathrm{VIF}$ của mô hình đầy đủ ($k = 13$)}
+\label{tab:full_coefs}
+\begin{tabular}{L{2.3cm} R{1.8cm} R{1.6cm} R{1.7cm} C{3.5cm} R{1.5cm} C{1.5cm}}
+\toprule
+\textbf{Biến} & \textbf{$\hat{\beta}_j$} & \textbf{$\operatorname{se}(\hat{\beta}_j)$} & \textbf{$t_0$} & \textbf{KTC 95\%} & \textbf{$\mathrm{VIF}$} & \textbf{Ý nghĩa} \\
+\midrule
+Hằng số (\texttt{Intercept}) & $-17.3768$ & 22.5325 & $-0.7712$ & $[-61.7703;\; 27.0167]$ & --- & Không \\
+\texttt{Age}     & $0.0549$  & 0.0326 & $1.6854$  & $[-0.0093;\; 0.1192]$ & 2.257  & Không \\
+\texttt{Weight}  & $-0.0888$ & 0.0624 & $-1.4231$ & $[-0.2118;\; 0.0341]$ & 43.693 & Không \\
+\texttt{Height}  & $-0.0474$ & 0.1807 & $-0.2626$ & $[-0.4034;\; 0.3085]$ & 2.879  & Không \\
+\texttt{Neck}    & $-0.4627$ & 0.2367 & $-1.9545$ & $[-0.9292;\; 0.0037]$ & 4.338  & Không \\
+\texttt{Chest}   & $-0.0351$ & 0.1051 & $-0.3339$ & $[-0.2422;\; 0.1720]$ & 10.095 & Không \\
+\texttt{Abdomen} & $0.9745$  & 0.0913 & $10.6727$ & $[0.7946;\; 1.1544]$ & 12.640 & \textbf{Có} \\
+\texttt{Hip}     & $-0.2218$ & 0.1471 & $-1.5077$ & $[-0.5116;\; 0.0680]$ & 14.298 & Không \\
+\texttt{Thigh}   & $0.2138$  & 0.1480 & $1.4442$  & $[-0.0779;\; 0.5054]$ & 7.743  & Không \\
+\texttt{Knee}    & $0.0148$  & 0.2486 & $0.0595$  & $[-0.4749;\; 0.5045]$ & 4.659  & Không \\
+\texttt{Ankle}   & $0.1833$  & 0.2253 & $0.8134$  & $[-0.2606;\; 0.6272]$ & 1.934  & Không \\
+\texttt{Biceps}  & $0.2075$  & 0.1740 & $1.1923$  & $[-0.1354;\; 0.5503]$ & 3.661  & Không \\
+\texttt{Forearm} & $0.4352$  & 0.1999 & $2.1778$  & $[0.0415;\; 0.8290]$  & 2.144  & \textbf{Có} \\
+\texttt{Wrist}   & $-1.6632$ & 0.5408 & $-3.0752$ & $[-2.7287;\; -0.5976]$ & 3.309  & \textbf{Có} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{fig03_full_model_tstats_vif.png}
+    \caption{Kiểm định $t$ từng phần và hệ số phóng đại phương sai ($\mathrm{VIF}$) của 13 biến}
+    \label{fig:full_t_vif}
+\end{figure}

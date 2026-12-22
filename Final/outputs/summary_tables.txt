@@ -1,0 +1,58 @@
+MẪU DỮ LIỆU: n_raw=252, thiếu=0, trùng=0, loại=5, n_clean=247
+  Loại idx=41 (dòng CSV 43): BodyFat=32.9, Siri=32.9268, Height=29.5 | Height = 29.50 inch (< 50 inch, lỗi nhập liệu)
+  Loại idx=47 (dòng CSV 49): BodyFat=5.6, Siri=14.135, Height=71.25 | |BodyFat - Siri| = 8.54% > 3%
+  Loại idx=75 (dòng CSV 77): BodyFat=18.5, Siri=14.0915, Height=67.5 | |BodyFat - Siri| = 4.41% > 3%
+  Loại idx=95 (dòng CSV 97): BodyFat=17.4, Siri=0.3685, Height=77.75 | |BodyFat - Siri| = 17.03% > 3%
+  Loại idx=181 (dòng CSV 183): BodyFat=0.0, Siri=-3.6117, Height=68.0 | |BodyFat - Siri| = 3.61% > 3%
+
+SO SÁNH CÁC MÔ HÌNH:
+  Đơn (Abdomen)      | k= 1 | R2=0.656367 | R2_adj=0.654965 | MSE=23.6114 | s=4.8592 | F0=467.9708 (F_crit=3.8797)
+  Đầy đủ (k=13)      | k=13 | R2=0.742764 | R2_adj=0.728412 | MSE=18.5853 | s=4.3111 | F0=51.7525 (F_crit=1.7623)
+  Rút gọn tối ưu     | k= 4 | R2=0.729753 | R2_adj=0.725286 | MSE=18.7992 | s=4.3358 | F0=163.3691 (F_crit=2.4089)
+
+MÔ HÌNH ĐẦY ĐỦ (k=13) - HỆ SỐ, T-TEST, KTC 95%, VIF:
+  Intercept  | beta=-17.376822 | se= 22.5325 | t0= -0.7712 | p=0.4414 | VIF=      - | sig=False
+  Age        | beta=  0.054941 | se=  0.0326 | t0=  1.6854 | p=0.0932 | VIF=  2.257 | sig=False
+  Weight     | beta= -0.088810 | se=  0.0624 | t0= -1.4231 | p=0.1560 | VIF= 43.693 | sig=False
+  Height     | beta= -0.047439 | se=  0.1807 | t0= -0.2626 | p=0.7931 | VIF=  2.879 | sig=False
+  Neck       | beta= -0.462717 | se=  0.2367 | t0= -1.9545 | p=0.0518 | VIF=  4.338 | sig=False
+  Chest      | beta= -0.035094 | se=  0.1051 | t0= -0.3339 | p=0.7387 | VIF= 10.095 | sig=False
+  Abdomen    | beta=  0.974502 | se=  0.0913 | t0= 10.6727 | p=0.0000 | VIF= 12.640 | sig=True
+  Hip        | beta= -0.221779 | se=  0.1471 | t0= -1.5077 | p=0.1330 | VIF= 14.298 | sig=False
+  Thigh      | beta=  0.213760 | se=  0.1480 | t0=  1.4442 | p=0.1500 | VIF=  7.743 | sig=False
+  Knee       | beta=  0.014787 | se=  0.2486 | t0=  0.0595 | p=0.9526 | VIF=  4.659 | sig=False
+  Ankle      | beta=  0.183282 | se=  0.2253 | t0=  0.8134 | p=0.4168 | VIF=  1.934 | sig=False
+  Biceps     | beta=  0.207472 | se=  0.1740 | t0=  1.1923 | p=0.2344 | VIF=  3.661 | sig=False
+  Forearm    | beta=  0.435247 | se=  0.1999 | t0=  2.1778 | p=0.0304 | VIF=  2.144 | sig=True
+  Wrist      | beta= -1.663168 | se=  0.5408 | t0= -3.0752 | p=0.0024 | VIF=  3.309 | sig=True
+
+LỘ TRÌNH BACKWARD ELIMINATION:
+  Bước  0: Mô hình đầy đủ ban đầu | k=13 | R2=0.742764 | R2_adj=0.728412 | MSE=18.5853
+  Bước  1: Loại Knee          | k=12 | R2=0.742760 | R2_adj=0.729568 | MSE=18.5062
+  Bước  2: Loại Height        | k=11 | R2=0.742688 | R2_adj=0.730643 | MSE=18.4326
+  Bước  3: Loại Chest         | k=10 | R2=0.742614 | R2_adj=0.731708 | MSE=18.3597
+  Bước  4: Loại Ankle         | k= 9 | R2=0.741788 | R2_adj=0.731983 | MSE=18.3409
+  Bước  5: Loại Biceps        | k= 8 | R2=0.740310 | R2_adj=0.731580 | MSE=18.3684
+  Bước  6: Loại Hip           | k= 7 | R2=0.737539 | R2_adj=0.729852 | MSE=18.4867
+  Bước  7: Loại Thigh         | k= 6 | R2=0.734784 | R2_adj=0.728153 | MSE=18.6030
+  Bước  8: Loại Age           | k= 5 | R2=0.732483 | R2_adj=0.726933 | MSE=18.6865
+  Bước  9: Loại Neck          | k= 4 | R2=0.729753 | R2_adj=0.725286 | MSE=18.7992
+
+NESTED F-TEST: loại 9 biến (Age, Height, Neck, Chest, Hip, Thigh, Knee, Ankle, Biceps)
+  F_partial=1.3095, F_crit=1.9202, p=0.2327, reject_H0=False
+
+MÔ HÌNH RÚT GỌN TỐI ƯU:
+  Intercept  | beta=-34.287191 | se=  7.3284 | t0= -4.6787 | p=0.000005 | KTC=[-48.7228; -19.8516] | VIF=     -
+  Weight     | beta= -0.134891 | se=  0.0249 | t0= -5.4274 | p=0.000000 | KTC=[-0.1838; -0.0859] | VIF= 6.851
+  Abdomen    | beta=  0.988973 | se=  0.0564 | t0= 17.5279 | p=0.000000 | KTC=[0.8778; 1.1001] | VIF= 4.772
+  Forearm    | beta=  0.464298 | se=  0.1821 | t0=  2.5503 | p=0.011379 | KTC=[0.1057; 0.8229] | VIF= 1.759
+  Wrist      | beta= -1.496326 | se=  0.4507 | t0= -3.3199 | p=0.001039 | KTC=[-2.3841; -0.6085] | VIF= 2.272
+
+KIỂM TRA GIẢ THIẾT SAU HỒI QUY (GIẢ THIẾT 1 & 2):
+  Đầy đủ (k=13)  | mean_e=-4.32e-11 | |d_i|<=2: 239/247 (96.76%), max|d|=2.5867 | min_std=0.9245 | VIF_max=43.693
+  Rút gọn (k=4)  | mean_e=-2.28e-12 | |d_i|<=2: 237/247 (95.95%), max|d|=2.4276 | min_std=0.9245 | VIF_max=6.851
+
+DỰ BÁO MINH HỌA (3 HỒ SƠ):
+  Mức thấp (P15) (idx=157): y_thực=10.00%, y_hat=16.06%, CI_mean=[15.27; 16.85], PI_obs=[7.49; 24.64]
+  Mức trung bình (P50) (idx=106): y_thực=19.30%, y_hat=26.52%, CI_mean=[25.58; 27.46], PI_obs=[17.92; 35.11]
+  Mức cao (P85) (idx=57): y_thực=28.00%, y_hat=27.23%, CI_mean=[26.20; 28.27], PI_obs=[18.63; 35.84]

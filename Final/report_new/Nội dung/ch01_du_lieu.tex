@@ -1,0 +1,130 @@
+\section{Tổng quan bài toán và bộ dữ liệu}
+
+\subsection{Đặt vấn đề và mục tiêu}
+\begin{itemize}
+    \item Mô hình hồi quy đơn biến chỉ sử dụng một biến giải thích thường bỏ sót tác động của các yếu tố khác, dễ làm sai lệch ước lượng và tăng phương sai sai số.
+    \item Mục tiêu của báo cáo là xây dựng mô hình hồi quy tuyến tính bội dự báo biến phụ thuộc \texttt{BodyFat} (\%) từ các chỉ số nhân trắc dễ thu thập, đồng thời loại bỏ các biến dư thừa để thu được mô hình tinh gọn và ổn định.
+\end{itemize}
+
+\subsection{Nguồn gốc và mô tả bộ dữ liệu}
+\begin{itemize}
+    \item \textbf{Nguồn dữ liệu:} Dữ liệu được lấy từ Kaggle tại \url{https://www.kaggle.com/datasets/fedesoriano/body-fat-prediction-dataset}, bắt nguồn từ nghiên cứu của Penrose, Nelson và Fisher (1985) và được Johnson (1996) chuẩn hóa.
+    \item \textbf{Quy mô và cấu trúc:} Tập dữ liệu gồm $252$ quan sát trên nam giới trưởng thành và $15$ biến định lượng, trong đó \texttt{BodyFat} (\%) là biến phụ thuộc ($Y$), \texttt{Density} là tỷ trọng cơ thể và $13$ biến còn lại là các chỉ số nhân trắc học (Bảng~\ref{tab:variables}).
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Danh mục 15 biến trong bộ dữ liệu \texttt{bodyfat.csv}}
+\label{tab:variables}
+\begin{tabular}{L{3.0cm} L{7.4cm} C{2.2cm} C{2.8cm}}
+\toprule
+\textbf{Biến} & \textbf{Ý nghĩa} & \textbf{Đơn vị} & \textbf{Vai trò} \\
+\midrule
+\texttt{BodyFat} & Tỷ lệ mỡ cơ thể & \% & Biến phụ thuộc ($Y$) \\
+\texttt{Density} & Tỷ trọng cơ thể đo cân dưới nước & $\text{g/cm}^3$ & Đối chiếu làm sạch \\
+\texttt{Age} & Độ tuổi & năm & Biến độc lập ($x_1$) \\
+\texttt{Weight} & Cân nặng & lbs & Biến độc lập ($x_2$) \\
+\texttt{Height} & Chiều cao & inch & Biến độc lập ($x_3$) \\
+\texttt{Neck} & Chu vi cổ & cm & Biến độc lập ($x_4$) \\
+\texttt{Chest} & Chu vi ngực & cm & Biến độc lập ($x_5$) \\
+\texttt{Abdomen} & Chu vi vòng bụng & cm & Biến độc lập ($x_6$) \\
+\texttt{Hip} & Chu vi hông & cm & Biến độc lập ($x_7$) \\
+\texttt{Thigh} & Chu vi đùi & cm & Biến độc lập ($x_8$) \\
+\texttt{Knee} & Chu vi đầu gối & cm & Biến độc lập ($x_9$) \\
+\texttt{Ankle} & Chu vi cổ chân & cm & Biến độc lập ($x_{10}$) \\
+\texttt{Biceps} & Chu vi bắp tay & cm & Biến độc lập ($x_{11}$) \\
+\texttt{Forearm} & Chu vi cẳng tay & cm & Biến độc lập ($x_{12}$) \\
+\texttt{Wrist} & Chu vi cổ tay & cm & Biến độc lập ($x_{13}$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Kiểm tra và làm sạch dữ liệu}
+\begin{itemize}
+    \item Kiểm tra kỹ thuật cho thấy dữ liệu có $0$ giá trị khuyết thiếu (\texttt{NaN}) và $0$ bản ghi trùng lặp.
+    \item Trong nghiên cứu gốc, tỷ trọng cơ thể \texttt{Density} ($\text{g/cm}^3$) được đo trực tiếp bằng phép cân dưới nước theo nguyên lý Archimedes. Dựa trên mô hình hai thành phần gồm mô mỡ ($\approx 0.90\text{ g/cm}^3$) và mô nạc ($\approx 1.10\text{ g/cm}^3$), W. E. Siri (1956) thiết lập công thức quy đổi tỷ trọng thành tỷ lệ mỡ cơ thể (\%):
+    \[
+        \text{BodyFat}_{\text{Siri}} = \frac{495}{\text{Density}} - 450
+    \]
+    Vì \texttt{BodyFat} được tính trực tiếp từ \texttt{Density} theo hệ thức tất định này (phép đo cân dưới nước chính là đại lượng mà mô hình hồi quy hướng tới thay thế), biến \texttt{Density} được loại khỏi tập biến độc lập; tập biến giải thích đưa vào mô hình còn lại gồm $k = 13$ chỉ số nhân trắc học.
+    \item Khi kiểm tra tính nhất quán nội tại dựa trên công thức Siri và tính hợp lý sinh học, nhóm phát hiện và loại bỏ \textbf{5 quan sát lỗi} (Bảng~\ref{tab:cleaned_rows}):
+    \begin{itemize}
+        \item \textbf{4 quan sát sai lệch công thức Siri $> 3\%$:} Do \texttt{BodyFat} và \texttt{Density} đo trên cùng một cá thể và liên hệ qua công thức Siri, sai số hợp lệ chỉ đến từ việc làm tròn ($247/252$ quan sát lệch $\le 0.5\%$). Bốn quan sát có chỉ số hàng $47, 75, 95, 181$ lệch từ $3.61\%$ đến $17.03\%$ — trong đó quan sát $181$ ghi nhận \texttt{BodyFat} $= 0.0\%$ (vô lý về sinh học) và quan sát $95$ có $\text{BodyFat}_{\text{Siri}} = 0.37\%$ nhưng lại ghi $17.4\%$. Đây là các lỗi nhập liệu trực tiếp trên biến phụ thuộc $Y$.
+        \item \textbf{1 quan sát lỗi nhập liệu ở biến \texttt{Height}:} Quan sát có chỉ số hàng $41$ (dòng $43$ trong tệp CSV) ghi nhận $\texttt{Weight} = 205.0\text{ lbs}$ ($\approx 93\text{ kg}$), $\texttt{Abdomen} = 104.3\text{ cm}$ nhưng $\texttt{Height} = 29.50\text{ inch}$ ($\approx 74.9\text{ cm}$). Giá trị này bất khả thi đối với nam giới trưởng thành và tạo đòn bẩy cực lớn làm sai lệch ước lượng của biến \texttt{Height} trong mô hình hồi quy bội.
+    \end{itemize}
+    \item Các điểm cực trị hợp lệ theo công thức Siri như quan sát $38$ ($\texttt{Weight} = 363.15\text{ lbs}$, $\texttt{Abdomen} = 148.1\text{ cm}$, $\texttt{BodyFat} = 35.2\%$, độ lệch Siri $= 0.00\%$) được giữ lại để theo dõi trong phần chẩn đoán phần dư.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Chi tiết 5 quan sát lỗi bị loại bỏ khỏi tập dữ liệu ($n = 252 \to 247$)}
+\label{tab:cleaned_rows}
+\begin{tabular}{C{1.4cm} C{1.6cm} C{1.8cm} C{1.8cm} C{1.8cm} L{5.8cm}}
+\toprule
+\textbf{Index} & \textbf{Dòng CSV} & \textbf{\texttt{BodyFat} (\%)} & \textbf{Siri (\%)} & \textbf{\texttt{Height} (in)} & \textbf{Nguyên nhân loại bỏ} \\
+\midrule
+41  & 43  & 32.9 & 32.93 & 29.50 & Lỗi nhập liệu \texttt{Height} ($< 50$ inch) \\
+47  & 49  & 5.6  & 14.14 & 71.25 & Sai lệch công thức Siri $8.54\% > 3\%$ \\
+75  & 77  & 18.5 & 14.09 & 67.50 & Sai lệch công thức Siri $4.41\% > 3\%$ \\
+95  & 97  & 17.4 & 0.37  & 77.75 & Sai lệch công thức Siri $17.03\% > 3\%$ \\
+181 & 183 & 0.0  & $-3.61$ & 68.00 & Sai lệch Siri $3.61\% > 3\%$; $\texttt{BodyFat}=0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.66\textwidth]{fig01_bodyfat_cleaning.png}
+    \caption{Đối chiếu \texttt{BodyFat} theo công thức Siri và 5 quan sát lỗi bị loại ($n = 252 \to 247$)}
+    \label{fig:cleaning}
+\end{figure}
+
+\subsection{Thống kê mô tả và ma trận tương quan mẫu}
+\begin{itemize}
+    \item Trên $247$ quan sát sạch (Bảng~\ref{tab:desc_stats}), tỷ lệ mỡ cơ thể trung bình đạt $19.24\%$ với độ lệch chuẩn $8.27\%$, biến thiên từ $0.7\%$ đến $47.5\%$.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Thống kê mô tả các biến trên tập mẫu sạch}
+\label{tab:desc_stats}
+\begin{tabular}{L{2.5cm} R{2.2cm} R{2.8cm} R{1.8cm} R{2.0cm} R{1.8cm}}
+\toprule
+\textbf{Biến} & \textbf{Trung bình} & \textbf{Độ lệch chuẩn} & \textbf{Min} & \textbf{Trung vị} & \textbf{Max} \\
+\midrule
+\texttt{BodyFat} & 19.24 & 8.27 & 0.70 & 19.30 & 47.50 \\
+\texttt{Age}     & 44.83 & 12.67 & 22.00 & 43.00 & 81.00 \\
+\texttt{Weight}  & 179.13 & 29.11 & 125.00 & 176.75 & 363.15 \\
+\texttt{Height}  & 70.30 & 2.58 & 64.00 & 70.00 & 77.50 \\
+\texttt{Neck}    & 38.02 & 2.42 & 31.10 & 38.00 & 51.20 \\
+\texttt{Chest}   & 100.92 & 8.31 & 83.40 & 99.70 & 136.20 \\
+\texttt{Abdomen} & 92.67 & 10.70 & 70.40 & 91.00 & 148.10 \\
+\texttt{Hip}     & 99.92 & 7.07 & 85.30 & 99.30 & 147.70 \\
+\texttt{Thigh}   & 59.45 & 5.17 & 49.30 & 59.00 & 87.30 \\
+\texttt{Knee}    & 38.59 & 2.39 & 33.00 & 38.50 & 49.10 \\
+\texttt{Ankle}   & 23.12 & 1.70 & 19.10 & 22.80 & 33.90 \\
+\texttt{Biceps}  & 32.31 & 3.02 & 24.80 & 32.10 & 45.00 \\
+\texttt{Forearm} & 28.69 & 2.01 & 21.00 & 28.80 & 34.90 \\
+\texttt{Wrist}   & 18.23 & 0.92 & 15.80 & 18.30 & 21.40 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+    \item Hệ số tương quan mẫu giữa hai biến được tính theo công thức:
+    \[
+        r_{xy} = \frac{\sum\limits_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum\limits_{i=1}^{n}(x_i - \bar{x})^2 \sum\limits_{i=1}^{n}(y_i - \bar{y})^2}}
+    \]
+    \item Kết quả trên Hình~\ref{fig:corr_heatmap} cho thấy \texttt{BodyFat} tương quan tuyến tính thuận mạnh nhất với \texttt{Abdomen} ($r = 0.81$), tiếp theo là \texttt{Chest} ($r = 0.70$), \texttt{Hip} ($r = 0.61$) và \texttt{Weight} ($r = 0.61$).
+    \item Đồng thời, các biến kích thước cơ thể tương quan chéo rất cao với nhau — chẳng hạn $r(\texttt{Weight}, \texttt{Hip}) = 0.94$, $r(\texttt{Chest}, \texttt{Abdomen}) = 0.91$, $r(\texttt{Weight}, \texttt{Chest}) = 0.89$, $r(\texttt{Weight}, \texttt{Abdomen}) = 0.89$ — báo hiệu hiện tượng đa cộng tuyến trong mô hình đầy đủ.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{fig02_corr_heatmap.png}
+    \caption{Ma trận tương quan mẫu $r$ giữa 14 biến sau làm sạch}
+    \label{fig:corr_heatmap}
+\end{figure}

@@ -1,0 +1,16 @@
+\thispagestyle{empty}
+\section*{Lời mở đầu}
+
+Trong y học dự phòng và đánh giá sức khỏe chuyển hóa, tỷ lệ mỡ cơ thể là một chỉ số sinh trắc học quan trọng. Tuy nhiên, phép đo tỷ trọng cơ thể trực tiếp bằng phương pháp cân dưới nước (nguyên lý Archimedes) đòi hỏi trang thiết bị chuyên dụng, quy trình phức tạp và chi phí cao. Do đó, việc xây dựng các mô hình thống kê nhằm ước lượng tỷ lệ mỡ cơ thể thông qua các chỉ số nhân trắc học đơn giản (như cân nặng và chu vi các vùng cơ thể) mang lại ý nghĩa thiết thực về cả mặt học thuật lẫn ứng dụng.
+
+Xuất phát từ bài toán thực tiễn đó, nhóm thực hiện báo cáo cuối kỳ học phần Suy luận thống kê (MI3031) với đề tài \textbf{``Phân tích mối quan hệ giữa tỷ lệ mỡ cơ thể và các chỉ số nhân trắc học''}. Trên cơ sở bộ dữ liệu gồm $252$ quan sát nam giới trưởng thành và $15$ biến định lượng, báo cáo trình bày quy trình phân tích hồi quy tuyến tính bội một cách hệ thống và chặt chẽ:
+\begin{itemize}
+    \item Kiểm tra tính nhất quán nội tại dựa trên công thức Siri (1956) và tính hợp lý sinh học để loại bỏ $5$ quan sát sai lệch, thu được tập dữ liệu sạch gồm $n = 247$ quan sát và $k = 13$ biến giải thích.
+    \item Hệ thống hóa cơ sở lý thuyết hồi quy tuyến tính bội dưới dạng ma trận cùng hai phần lý thuyết bổ sung về chẩn đoán đa cộng tuyến ($\mathrm{VIF}$), kiểm định $F$ từng phần (Nested $F$-test), khoảng tin cậy và khoảng dự báo.
+    \item Ước lượng và kiểm định mô hình đầy đủ ($k = 13$), nhận diện hiện tượng đa cộng tuyến nghiêm trọng giữa các biến kích thước cơ thể, sau đó áp dụng phương pháp loại lùi (Backward Elimination) để lựa chọn mô hình rút gọn tối ưu gồm $4$ biến (\texttt{Weight}, \texttt{Abdomen}, \texttt{Forearm}, \texttt{Wrist}).
+    \item Minh họa ứng dụng dự báo kèm khoảng tin cậy $95\%$ và khoảng dự báo $95\%$, đồng thời kiểm tra hệ thống từng điều kiện của Giả thiết 1 và Giả thiết 2 trên cả hai mô hình.
+\end{itemize}
+
+Nhằm bảo đảm tính minh bạch và bám sát nền tảng toán thống kê của học phần, toàn bộ thuật toán từ xử lý ma trận, giải hệ phương trình chuẩn, ước lượng bình phương cực tiểu đến các kiểm định giả thuyết đều được nhóm tự cài đặt thủ công bằng ngôn ngữ Python và kiểm chứng chéo độ chính xác với thư viện \texttt{NumPy}. Nhóm xin trân trọng cảm ơn PGS.TS Nguyễn Thị Thu Thuỷ đã tận tình giảng dạy và định hướng kiến thức nền tảng để nhóm hoàn thành báo cáo cuối kỳ này.
+
+\clearpage

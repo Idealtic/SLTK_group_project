@@ -1,0 +1,6 @@
+\contentsline {figure}{\numberline {1}{\ignorespaces Đối chiếu \texttt {BodyFat} theo công thức Siri và 5 quan sát lỗi bị loại ($n = 252 \to 247$)}}{9}{figure.caption.3}%
+\contentsline {figure}{\numberline {2}{\ignorespaces Ma trận tương quan mẫu $r$ giữa 14 biến sau làm sạch}}{10}{figure.caption.5}%
+\contentsline {figure}{\numberline {3}{\ignorespaces Kiểm định $t$ từng phần và hệ số phóng đại phương sai ($\mathrm {VIF}$) của 13 biến}}{17}{figure.caption.9}%
+\contentsline {figure}{\numberline {4}{\ignorespaces Diễn biến $R^2$, $R^2_{\text {adj}}$ và $\mathrm {MSE}$ trong quá trình Backward Elimination}}{19}{figure.caption.11}%
+\contentsline {figure}{\numberline {5}{\ignorespaces So sánh tỷ lệ mỡ thực tế $y_i$ và giá trị dự báo $\hat {y}_i$ trên $n = 247$ quan sát}}{22}{figure.caption.16}%
+\contentsline {figure}{\numberline {6}{\ignorespaces Chẩn đoán phần dư mô hình rút gọn: (a) Q-Q plot và (b) Phần dư chuẩn hóa theo $\hat {y}_i$}}{23}{figure.caption.18}%

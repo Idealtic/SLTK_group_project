@@ -1,0 +1,116 @@
+\mode<presentation>
+
+\newif\ifbeamer@secheader
+\beamer@secheaderfalse
+
+\ProcessOptionsBeamer
+
+\useoutertheme[footline=authorinstitutetitle,subsection=false]{smoothbars}
+\setbeamerfont{section in head/foot}{size=\fontsize{5.2}{6.2}\selectfont}
+\setbeamertemplate{section in head/foot shaded}[default][60]
+\setbeamertemplate{headline}{%
+  \pgfuseshading{beamer@barshade}%
+  \vskip-0.05ex%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=1ex,dp=0ex]{empty}
+  \begin{pgfpicture}
+    \begin{pgfscope}%
+      \pgfsetfillcolor{section in head/foot.bg}%
+      \pgfpathrectangle{\pgfpoint{-.5\paperwidth}{-0.5ex}}{\pgfpoint{\paperwidth}{1ex}}%
+      \pgfsetfading{beamer@belowframetitlemask}{}%
+      \pgfusepath{fill}%
+    \end{pgfscope}%
+  \end{pgfpicture}%
+  \end{beamercolorbox}%
+  \vskip-5.7ex%
+  \begin{beamercolorbox}[ignorebg,ht=2.7ex,dp=1.8ex]{section in head/foot}
+    \insertsectionnavigationhorizontal{\paperwidth}{}{}
+  \end{beamercolorbox}%
+}
+% Thanh tiến độ dưới mỗi tên section: đã qua = đầy, hiện tại = lấp theo trang, chưa tới = mờ
+\makeatletter
+\newdimen\hhu@navw
+\newcount\hhu@num \newcount\hhu@den
+\newcommand\hhu@navitem[2]{% #1 = màu chữ, #2 = độ dài phần lấp
+  \setbox\z@\hbox{\color{#1}\insertsectionhead}\hhu@navw=\wd\z@
+  \vbox{\hbox{\color{fg!28!bg}\rlap{\vrule width\hhu@navw height.55pt}%
+      \color{#1}\vrule width#2 height.55pt}\kern1.6pt\box\z@}}
+\setbeamertemplate{section in head/foot}{%
+  \hhu@num=\numexpr\c@page-\insertsectionstartpage+1\relax
+  \hhu@den=\numexpr\insertsectionendpage-\insertsectionstartpage+1\relax
+  \ifnum\hhu@den<\hhu@num \hhu@num=\hhu@den\fi % lần biên dịch đầu: .nav chưa có
+  \ifnum\hhu@den<\@ne \hhu@num=\@ne\hhu@den=\@ne\fi
+  \hhu@navitem{fg}{\dimexpr\hhu@navw*\hhu@num/\hhu@den\relax}}
+\setbeamertemplate{section in head/foot shaded}{%
+  \ifnum\insertsectionheadnumber<\c@section
+    \hhu@navitem{fg!62!bg}{\hhu@navw}% đã qua
+  \else
+    \hhu@navitem{fg!50!bg}{0pt}% chưa tới
+  \fi}
+\makeatother
+\makeatletter
+\newcommand{\frameofframes}{/}
+\newcommand{\setframeofframes}[1]{\renewcommand{\frameofframes}{#1}}
+\setbeamertemplate{footline}
+  {%
+    \begin{beamercolorbox}[ht=2.5ex,dp=1.125ex,%
+      leftskip=.3cm,rightskip=.3cm plus1fil]{title in head/foot}%
+      {\usebeamerfont{title in head/foot}\insertshorttitle}%
+      \hfill%
+      {\usebeamerfont{frame number}\usebeamercolor[fg]{frame number}\insertframenumber~\frameofframes~\inserttotalframenumber}
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[colsep=1.5pt]{lower separation line foot}
+    \end{beamercolorbox}
+  }
+\makeatother
+
+\useinnertheme{circles}
+\setbeamertemplate{blocks}[rounded][shadow=true]
+\setbeamertemplate{navigation symbols}{}
+\usefonttheme[onlymath]{serif}
+\setbeamertemplate{section in toc shaded}[default][30]
+\setbeamertemplate{subsection in toc shaded}[default][30]
+
+\xdefinecolor{hhucolor}{rgb}{0,0.4706,0.7490}
+\setbeamercolor{footline}{bg=hhucolor}
+\setbeamercolor{frametitle}{bg=hhucolor,fg=white}
+\setbeamercolor{title}{bg=hhucolor}
+\setbeamerfont{frametitle}{size=\large}
+\setbeamertemplate{bibliography item}[text]
+\setbeamertemplate{caption}[numbered]
+
+\setbeamercolor{palette primary}{use=structure,fg=white,bg=structure.fg}
+\setbeamercolor{palette secondary}{use=structure,fg=white,bg=structure.fg!75!black}
+\setbeamercolor{palette tertiary}{use=structure,fg=white,bg=structure.fg!50!black}
+\setbeamercolor{palette quaternary}{fg=white,bg=structure.fg!50!black}
+\setbeamercolor{titlelike}{parent=palette primary}
+
+\setbeamercolor{block title}{bg=hhucolor,fg=white}
+\setbeamercolor{block body}{bg=hhucolor!6,fg=black}
+\setbeamercolor{block title alerted}{bg=red!75!black,fg=white}
+\setbeamercolor{block body alerted}{bg=red!8!white,fg=black}
+\setbeamercolor*{block title example}{use={normal text,example text},bg=white,fg=hhucolor}
+\setbeamercolor{block body example}{bg=hhucolor!6,fg=black}
+\setbeamercolor{fine separation line}{}
+\setbeamercolor{item projected}{fg=white}
+\setbeamercolor{palette sidebar primary}{use=normal text,fg=normal text.fg}
+\setbeamercolor{palette sidebar quaternary}{use=structure,fg=structure.fg}
+\setbeamercolor{palette sidebar secondary}{use=structure,fg=structure.fg}
+\setbeamercolor{palette sidebar tertiary}{use=normal text,fg=normal text.fg}
+\setbeamercolor{section in sidebar}{fg=brown}
+\setbeamercolor{section in sidebar shaded}{fg=grey}
+\setbeamercolor{separation line}{}
+\setbeamercolor{sidebar}{bg=hhucolor}
+\setbeamercolor{sidebar}{parent=palette primary}
+\setbeamercolor{structure}{fg=hhucolor}
+\setbeamercolor{subsection in sidebar}{fg=brown}
+\setbeamercolor{subsection in sidebar shaded}{fg=grey}
+\AtBeginSection[]
+{%
+  \ifnum\value{section}>1
+    \begin{frame}{Nội dung trình bày}
+      \tableofcontents[currentsection]
+    \end{frame}
+  \fi
+}
+\mode
+<all>

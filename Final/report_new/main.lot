@@ -1,0 +1,13 @@
+\contentsline {table}{\numberline {1}{\ignorespaces Danh mục 15 biến trong bộ dữ liệu \texttt {bodyfat.csv}}}{7}{table.caption.1}%
+\contentsline {table}{\numberline {2}{\ignorespaces Chi tiết 5 quan sát lỗi bị loại bỏ khỏi tập dữ liệu ($n = 252 \to 247$)}}{8}{table.caption.2}%
+\contentsline {table}{\numberline {3}{\ignorespaces Thống kê mô tả các biến trên tập mẫu sạch}}{9}{table.caption.4}%
+\contentsline {table}{\numberline {4}{\ignorespaces Bảng phân tích phương sai (ANOVA) tổng quát cho mô hình hồi quy bội}}{12}{table.caption.6}%
+\contentsline {table}{\numberline {5}{\ignorespaces Bảng phân tích phương sai (ANOVA) mô hình hồi quy bội đầy đủ ($k = 13$, $n = 247$)}}{16}{table.caption.7}%
+\contentsline {table}{\numberline {6}{\ignorespaces Ước lượng LSE, kiểm định $t$, KTC $95\%$ và $\mathrm {VIF}$ của mô hình đầy đủ ($k = 13$)}}{17}{table.caption.8}%
+\contentsline {table}{\numberline {7}{\ignorespaces Lộ trình loại biến từng bước (Backward Elimination, $\alpha = 0.05$)}}{18}{table.caption.10}%
+\contentsline {table}{\numberline {8}{\ignorespaces So sánh hiệu năng giữa mô hình hồi quy đơn, rút gọn và đầy đủ ($n = 247$)}}{19}{table.caption.12}%
+\contentsline {table}{\numberline {9}{\ignorespaces Bảng phân tích phương sai (ANOVA) mô hình rút gọn ($k = 4$, $n = 247$)}}{21}{table.caption.13}%
+\contentsline {table}{\numberline {10}{\ignorespaces Ước lượng LSE, kiểm định $t$, KTC $95\%$ và $\mathrm {VIF}$ của mô hình rút gọn ($k = 4$)}}{21}{table.caption.14}%
+\contentsline {table}{\numberline {11}{\ignorespaces Dự báo điểm, KTC trung bình 95\% và Khoảng dự báo 95\% cho 3 hồ sơ thực tế}}{21}{table.caption.15}%
+\contentsline {table}{\numberline {12}{\ignorespaces Tổng hợp kết quả kiểm tra Giả thiết 1 và Giả thiết 2 trên hai mô hình}}{23}{table.caption.17}%
+\contentsline {table}{\numberline {13}{\ignorespaces Bảng phân công nhiệm vụ và mức độ đóng góp của Nhóm 5}}{26}{table.caption.20}%

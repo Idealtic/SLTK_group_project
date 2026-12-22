@@ -1,0 +1,132 @@
+\section{Cơ sở lý thuyết hồi quy tuyến tính bội}
+
+\subsection{Mô hình và biểu diễn ma trận}
+\begin{itemize}
+    \item Xét biến phụ thuộc $Y$ và $k$ biến giải thích $x_1, x_2, \dots, x_k$ với $n > k$ quan sát $(x_{i1}, \dots, x_{ik}; y_i)$. Mô hình hồi quy tuyến tính bội có dạng:
+    \[
+        y_i = \beta_0 + \sum\limits_{j=1}^{k} \beta_j x_{ij} + \varepsilon_i, \quad i = 1, \dots, n
+    \]
+    trong đó $\beta_0$ là hệ số chặn, $\beta_j$ ($j=1,\dots,k$) là các hệ số hồi quy riêng đo lường sự thay đổi kỳ vọng của $Y$ khi $x_j$ tăng $1$ đơn vị và các biến còn lại giữ nguyên, $\varepsilon_i$ là sai số ngẫu nhiên.
+    \item Đặt $p = k + 1$, mô hình được viết dưới dạng ma trận:
+    \[
+        \bfsy{y} = \bfsy{X}\bfsy{\beta} + \bfsy{\varepsilon}
+    \]
+    với $\bfsy{y} \in \mathbb{R}^{n \times 1}$, ma trận thiết kế $\bfsy{X} \in \mathbb{R}^{n \times p}$ (cột đầu tiên gồm các phần tử $1$), $\bfsy{\beta} \in \mathbb{R}^{p \times 1}$ và $\bfsy{\varepsilon} \in \mathbb{R}^{n \times 1}$.
+\end{itemize}
+
+\subsection{Hệ thống giả thiết}
+\begin{itemize}
+    \item \textbf{Giả thiết sai số chuẩn độc lập đồng nhất:} Các sai số $\varepsilon_i \sim \mathrm{NID}(0, \sigma^2)$ — độc lập, có kỳ vọng $0$, phương sai không đổi $\sigma^2$ và tuân theo phân phối chuẩn.
+    \item \textbf{Giả thiết ma trận:}
+    \begin{enumerate}
+        \item Việc ước lượng dựa trên mẫu ngẫu nhiên $(\bfsy{X}, \bfsy{y})$.
+        \item $E(\bfsy{\varepsilon} \mid \bfsy{X}) = \bfsy{0}$.
+        \item $E(\bfsy{\varepsilon}\bfsy{\varepsilon}^\top \mid \bfsy{X}) = \sigma^2 \bfsy{I}_n$.
+        \item Tồn tại ma trận nghịch đảo $(\bfsy{X}^\top \bfsy{X})^{-1}$ (không có đa cộng tuyến hoàn hảo giữa các biến độc lập).
+    \end{enumerate}
+\end{itemize}
+
+\subsection{Ước lượng bình phương cực tiểu và tính chất}
+\begin{itemize}
+    \item Cực tiểu hóa tổng bình phương sai số $L(\bfsy{\beta}) = \bfsy{\varepsilon}^\top \bfsy{\varepsilon} = (\bfsy{y} - \bfsy{X}\bfsy{\beta})^\top (\bfsy{y} - \bfsy{X}\bfsy{\beta})$ dẫn tới hệ phương trình chuẩn $(\bfsy{X}^\top \bfsy{X})\hat{\bfsy{\beta}} = \bfsy{X}^\top \bfsy{y}$, cho nghiệm:
+    \[
+        \hat{\bfsy{\beta}} = (\bfsy{X}^\top \bfsy{X})^{-1} \bfsy{X}^\top \bfsy{y}
+    \]
+    \item Giá trị dự báo $\hat{\bfsy{y}} = \bfsy{X}\hat{\bfsy{\beta}}$ và vector phần dư $\bfsy{e} = \bfsy{y} - \hat{\bfsy{y}}$. Ước lượng không chệch của phương sai sai số $\sigma^2$ là:
+    \[
+        s^2 = \mathrm{MSE} = \frac{\mathrm{SSE}}{n - p} = \frac{\bfsy{e}^\top \bfsy{e}}{n - k - 1} = \frac{\bfsy{y}^\top \bfsy{y} - \hat{\bfsy{\beta}}^\top \bfsy{X}^\top \bfsy{y}}{n - p}
+    \]
+    \item Ký hiệu $\bfsy{C} = (\bfsy{X}^\top \bfsy{X})^{-1}$. Khi giả thiết thỏa mãn, $\hat{\bfsy{\beta}}$ là ước lượng tuyến tính không chệch tốt nhất (Định lý Gauss--Markov) với $\hat{\bfsy{\beta}} \sim N(\bfsy{\beta};\, \sigma^2 \bfsy{C})$, $\frac{\mathrm{SSE}}{\sigma^2} \sim \chi^2(n - p)$ độc lập với $\hat{\bfsy{\beta}}$, và sai số chuẩn của $\hat{\beta}_j$ là:
+    \[
+        \operatorname{se}(\hat{\beta}_j) = \sqrt{s^2 C_{jj}}, \quad j = 0, 1, \dots, k
+    \]
+\end{itemize}
+
+\subsection{Kiểm định ý nghĩa mô hình, hệ số riêng và độ phù hợp}
+\begin{itemize}
+    \item \textbf{Phân tích tổng bình phương:} $\mathrm{SST} = \mathrm{SSR} + \mathrm{SSE}$, trong đó:
+    \[
+        \mathrm{SST} = \bfsy{y}^\top \bfsy{y} - \frac{\left(\sum\limits_{i=1}^n y_i\right)^2}{n}, \quad \mathrm{SSR} = \hat{\bfsy{\beta}}^\top \bfsy{X}^\top \bfsy{y} - \frac{\left(\sum\limits_{i=1}^n y_i\right)^2}{n}, \quad \mathrm{SSE} = \bfsy{y}^\top \bfsy{y} - \hat{\bfsy{\beta}}^\top \bfsy{X}^\top \bfsy{y}
+    \]
+    \item \textbf{Kiểm định $F$ ý nghĩa toàn mô hình:} Với $H_0: \beta_1 = \beta_2 = \dots = \beta_k = 0$ và $H_1:$ tồn tại ít nhất một $\beta_j \neq 0$, tiêu chuẩn kiểm định là:
+    \[
+        F_0 = \frac{\mathrm{SSR}/k}{\mathrm{SSE}/(n-p)} = \frac{\mathrm{MSR}}{\mathrm{MSE}} \sim F(k, n-p) \quad (\text{nếu } H_0 \text{ đúng})
+    \]
+    Bác bỏ $H_0$ ở mức ý nghĩa $\alpha$ khi giá trị quan sát $f_0 > f_\alpha(k, n-p)$ (Bảng~\ref{tab:anova_template}).
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Bảng phân tích phương sai (ANOVA) tổng quát cho mô hình hồi quy bội}
+\label{tab:anova_template}
+\begin{tabular}{L{2.8cm} C{3.4cm} C{2.4cm} C{3.0cm} C{2.6cm}}
+\toprule
+\textbf{Nguồn biến thiên} & \textbf{Tổng bình phương} & \textbf{Bậc tự do} & \textbf{Trung bình bình phương} & \textbf{Thống kê $f_0$} \\
+\midrule
+Hồi quy & $\mathrm{SSR}$ & $k$ & $\mathrm{MSR} = \mathrm{SSR}/k$ & \multirow{2}{*}{$f_0 = \dfrac{\mathrm{MSR}}{\mathrm{MSE}}$} \\
+Sai số  & $\mathrm{SSE}$ & $n - p$ & $\mathrm{MSE} = \mathrm{SSE}/(n-p)$ & \\
+\midrule
+Tổng    & $\mathrm{SST}$ & $n - 1$ & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+    \item \textbf{Hệ số xác định ($R^2$) và hệ số tương quan bội ($R$):}
+    \[
+        R^2 = \frac{\mathrm{SSR}}{\mathrm{SST}} = 1 - \frac{\mathrm{SSE}}{\mathrm{SST}} \in [0; 1], \qquad R = \sqrt{R^2}
+    \]
+    Do $R^2$ không bao giờ giảm khi thêm biến mới vào mô hình (kể cả biến không hữu ích), cần dùng \textbf{hệ số xác định hiệu chỉnh} để so sánh các mô hình khác số biến:
+    \[
+        R^2_{\text{adj}} = 1 - \frac{\mathrm{SSE}/(n-p)}{\mathrm{SST}/(n-1)}
+    \]
+    \item \textbf{Kiểm định $t$ từng phần cho từng hệ số riêng:} Để kiểm định $H_0: \beta_j = 0$ với $H_1: \beta_j \neq 0$, tiêu chuẩn kiểm định là:
+    \[
+        T_0 = \frac{\hat{\beta}_j}{\sqrt{S^2 C_{jj}}} \sim t(n-p) \quad (\text{nếu } H_0 \text{ đúng}), \qquad t_0 = \frac{\hat{\beta}_j}{\operatorname{se}(\hat{\beta}_j)}
+    \]
+    Bác bỏ $H_0$ khi $|t_0| > t_{\alpha/2}(n-p)$.
+\end{itemize}
+
+\subsection{Đa cộng tuyến và kiểm định ý nghĩa từng phần}
+\begin{itemize}
+    \item \textbf{Hệ số phóng đại phương sai ($\mathrm{VIF}$):} Khi các biến giải thích tương quan tuyến tính mạnh với nhau (đa cộng tuyến), phương sai của $\hat{\beta}_j$ bị phóng đại làm sai số chuẩn lớn và dấu hệ số thiếu ổn định. Với biến $x_j$, ký hiệu $R_j^2$ là hệ số xác định thu được khi hồi quy $x_j$ theo $k-1$ biến độc lập còn lại:
+    \[
+        \mathrm{VIF}_j = \frac{1}{1 - R_j^2}
+    \]
+    Theo quy tắc thực hành chuẩn, $\mathrm{VIF}_j > 5$ cho thấy mức độ đa cộng tuyến đáng lưu ý và $\mathrm{VIF}_j > 10$ phản ánh đa cộng tuyến nghiêm trọng.
+    \item \textbf{Kiểm định $F$ từng phần (Nested F-test):} Dùng để kiểm định đồng thời giả thuyết rằng $q$ biến bị loại bỏ khỏi mô hình đầy đủ ($k$ biến) để thu được mô hình rút gọn ($k - q$ biến) đều có hệ số bằng $0$:
+    \[
+        H_0: \beta_{j_1} = \beta_{j_2} = \dots = \beta_{j_q} = 0 \qquad \text{vs.} \qquad H_1: \text{tồn tại ít nhất một hệ số trong nhóm khác } 0
+    \]
+    Thống kê kiểm định dựa trên phần dư tăng thêm giữa mô hình rút gọn ($\mathrm{SSE}_R$) và mô hình đầy đủ ($\mathrm{SSE}_F$):
+    \[
+        F_{\text{partial}} = \frac{(\mathrm{SSE}_R - \mathrm{SSE}_F) / q}{\mathrm{SSE}_F / (n - k - 1)} \sim F(q,\, n - k - 1) \quad (\text{nếu } H_0 \text{ đúng})
+    \]
+    Nếu $f_{\text{partial}} \le f_\alpha(q, n-k-1)$, chưa có cơ sở bác bỏ $H_0$, tức nhóm $q$ biến bị loại không đóng góp thêm ý nghĩa giải thích đáng kể.
+\end{itemize}
+
+\subsection{Khoảng tin cậy và khoảng dự báo}
+\begin{itemize}
+    \item \textbf{Khoảng tin cậy $100(1-\alpha)\%$ cho hệ số $\beta_j$:}
+    \[
+        \hat{\beta}_j \pm t_{\alpha/2}(n-p)\,\operatorname{se}(\hat{\beta}_j)
+    \]
+    \item \textbf{Khoảng tin cậy cho giá trị trung bình $E(Y \mid \bfsy{x}_0)$:} Tại vector đặc trưng mới $\bfsy{x}_0 = (1, x_{01}, \dots, x_{0k})^\top$, dự báo điểm là $\hat{y}_0 = \bfsy{x}_0^\top \hat{\bfsy{\beta}}$ và khoảng tin cậy $100(1-\alpha)\%$ cho kỳ vọng là:
+    \[
+        \hat{y}_0 \pm t_{\alpha/2}(n-p)\,\sqrt{\mathrm{MSE}\,\bfsy{x}_0^\top (\bfsy{X}^\top \bfsy{X})^{-1}\bfsy{x}_0}
+    \]
+    \item \textbf{Khoảng dự báo cho một quan sát mới $y_0$:} Do một quan sát đơn lẻ còn chứa sai số ngẫu nhiên $\varepsilon_0$ độc lập với mẫu ước lượng, khoảng dự báo $100(1-\alpha)\%$ rộng hơn khoảng tin cậy trung bình:
+    \[
+        \hat{y}_0 \pm t_{\alpha/2}(n-p)\,\sqrt{\mathrm{MSE}\left(1 + \bfsy{x}_0^\top (\bfsy{X}^\top \bfsy{X})^{-1}\bfsy{x}_0\right)}
+    \]
+\end{itemize}
+
+\subsection{Chẩn đoán phần dư và kiểm tra giả thiết}
+\begin{itemize}
+    \item Để hậu kiểm Giả thiết 1 và Giả thiết 2 sau khi ước lượng, xem xét phần dư $e_i = y_i - \hat{y}_i$ và \textbf{phần dư chuẩn hóa}:
+    \[
+        d_i = \frac{e_i}{s}, \quad i = 1, \dots, n
+    \]
+    \item Khi giả thiết $\varepsilon_i \sim \mathrm{NID}(0, \sigma^2)$ thỏa mãn: (i) biểu đồ xác suất chuẩn (Q-Q plot) bám sát đường thẳng lý thuyết; (ii) biểu đồ $d_i$ theo $\hat{y}_i$ phân tán ngẫu nhiên quanh đường $0$ trong dải ổn định, không có dạng hình phễu hay cong phi tuyến; và (iii) khoảng $95\%$ giá trị $d_i$ nằm trong khoảng $(-2, 2)$ và không có quan sát vượt quá ngưỡng $\pm 3$.
+\end{itemize}
