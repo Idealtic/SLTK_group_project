@@ -2,18 +2,18 @@
 
 \subsection{Kết luận chính}
 \begin{itemize}
-    \item \textbf{Hiệu quả mô hình rút gọn:} Từ $13$ chỉ số nhân trắc ban đầu, quy trình loại lùi và kiểm định $F$ từng phần xác định được mô hình tối ưu chỉ gồm \textbf{4 biến} là cân nặng (\texttt{Weight}), chu vi bụng (\texttt{Abdomen}), cẳng tay (\texttt{Forearm}) và cổ tay (\texttt{Wrist}):
+    \item \textbf{Mô hình rút gọn tối ưu ($k = 4$):} Qua quy trình loại lùi từ $13$ chỉ số nhân trắc, mô hình tối ưu giữ lại $4$ biến có ý nghĩa thống kê là \texttt{Weight}, \texttt{Abdomen}, \texttt{Forearm} và \texttt{Wrist}:
     \begin{align*}
-        \widehat{\text{BodyFat}} = -34.2872 &- 0.1349\,\text{Weight} + 0.9890\,\text{Abdomen} \\
-        &+ 0.4643\,\text{Forearm} - 1.4963\,\text{Wrist}
+        \widehat{\text{BodyFat}} &= -34.2872 - 0.1349\,\text{Weight} + 0.9890\,\text{Abdomen} \\
+        &\quad + 0.4643\,\text{Forearm} - 1.4963\,\text{Wrist}
     \end{align*}
-    \item \textbf{Độ phù hợp và tính ổn định:} Mô hình 4 biến giải thích $72.98\%$ biến thiên của tỷ lệ mỡ cơ thể ($R^2_{\text{adj}} = 72.53\%$, $s = 4.34\%$), cải thiện rõ rệt so với hồi quy đơn biến theo vòng bụng ($R^2_{\text{adj}} = 65.50\%$) và đạt độ chính xác xấp xỉ mô hình $13$ biến trong khi loại bỏ hoàn toàn đa cộng tuyến nghiêm trọng ($\mathrm{VIF}_{\max} = 6.851 < 10$).
-    \item \textbf{Tính hợp lệ thống kê:} Cả kiểm định $F$ toàn mô hình ($f_0 = 163.3691$) lẫn kiểm định $t$ từng phần cho cả $4$ biến giữ lại đều có ý nghĩa ở mức $5\%$; toàn bộ Giả thiết 1 và Giả thiết 2 đều được thỏa mãn trên cả hai mô hình qua phân tích phần dư chuẩn hóa (Q-Q plot bám đường chuẩn, $(\hat{y}_i, d_i)$ rải đều quanh $0$ không có dạng phễu, tỷ lệ $|d_i| \le 2$ đạt $96.76\%$ và $95.95\%$).
+    \item \textbf{Hiệu năng và độ ổn định:} Mô hình giải thích $72.98\%$ biến thiên tỷ lệ mỡ ($R^2_{\text{adj}} = 72.53\%$, $s = 4.34\%$), cao hơn hẳn hồi quy đơn \texttt{Abdomen} ($R^2_{\text{adj}} = 65.50\%$), tiệm cận mô hình $13$ biến ($72.84\%$) và loại bỏ hoàn toàn đa cộng tuyến nghiêm trọng ($\mathrm{VIF}_{\max} = 6.851 < 10$).
+    \item \textbf{Tính hợp lệ thống kê:} Kiểm định $F$ toàn mô hình ($f_0 = 163.3691$), kiểm định $t$ của cả $4$ hệ số và hậu kiểm phần dư chuẩn hóa đều thỏa mãn các giả thiết của mô hình hồi quy tuyến tính cổ điển.
 \end{itemize}
 
 \subsection{Hạn chế và hướng mở rộng}
 \begin{itemize}
-    \item \textbf{Phạm vi tổng thể:} Bộ dữ liệu chỉ thu thập trên nam giới trưởng thành ($22$--$81$ tuổi), do đó phương trình ước lượng không áp dụng trực tiếp cho nữ giới hoặc trẻ em.
-    \item \textbf{Miền dự báo hợp lệ:} Chỉ nên sử dụng mô hình để dự báo nội suy trong miền quan sát của các biến (ví dụ vòng bụng từ $70.4\text{ cm}$ đến $148.1\text{ cm}$, cân nặng từ $125.0$ đến $363.15\text{ lbs}$).
-    \item \textbf{Hướng phát triển:} Có thể thử nghiệm thêm các số hạng phi tuyến hoặc tương tác (như bình phương vòng bụng hoặc tích giữa tuổi và vòng bụng), hoặc đánh giá khả năng tổng quát hóa ngoài mẫu bằng phương pháp kiểm chứng chéo $K$-Fold.
+    \item \textbf{Phạm vi tổng thể:} Dữ liệu chỉ thu thập trên nam giới trưởng thành $22$--$81$ tuổi, chưa áp dụng trực tiếp cho nữ giới hoặc trẻ em.
+    \item \textbf{Miền dự báo:} Chỉ nên dự báo nội suy trong miền quan sát của các biến, ví dụ \texttt{Abdomen} trong $[70.4;\; 148.1]\text{ cm}$ và \texttt{Weight} trong $[125.0;\; 363.15]\text{ lbs}$.
+    \item \textbf{Hướng mở rộng:} Có thể thử bổ sung các số hạng bậc cao hoặc số hạng tương tác giữa các chỉ số nhân trắc theo mô hình hồi quy đa thức mở rộng~\cite{thuy2026}.
 \end{itemize}

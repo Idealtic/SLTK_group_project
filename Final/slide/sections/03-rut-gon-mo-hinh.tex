@@ -1,32 +1,27 @@
 \section{Rút gọn và diễn giải mô hình}
 
-\begin{frame}{Lựa chọn mô hình bằng loại lùi và kiểm định từng phần}
+\begin{frame}{Lựa chọn mô hình bằng phương pháp loại lùi}
 \scriptsize
-\setlength{\abovedisplayskip}{2pt}
-\setlength{\belowdisplayskip}{2pt}
 \begin{columns}[T,onlytextwidth]
-\begin{column}{0.47\textwidth}
-\setlength{\itemsep}{2.5pt}
+\begin{column}{0.45\textwidth}
+\setlength{\itemsep}{4pt}
 \begin{itemize}
-    \item \textbf{Loại lùi $9$ bước, $\alpha = 5\%$:} Mỗi bước ước lượng lại LSE và loại biến có $|t_0| \le t_{0.025}(n-p)$ nhỏ nhất theo thứ tự: \texttt{Knee}, \texttt{Height}, \texttt{Chest}, \texttt{Ankle}, \texttt{Biceps}, \texttt{Hip}, \texttt{Thigh}, \texttt{Age}, \texttt{Neck}, giữ lại $4$ biến là \texttt{Weight}, \texttt{Abdomen}, \texttt{Forearm}, \texttt{Wrist}.
-    \item \textbf{Kiểm định $F$ từng phần} cho $q = 9$ biến bị loại:
-    \begin{align*}
-        f_{\text{partial}} &= \frac{(\mathrm{SSE}_R - \mathrm{SSE}_F)/q}{\mathrm{MSE}_F} \\
-        &= \frac{(4549.41 - 4330.37)/9}{18.59} = 1.3095
-    \end{align*}
-    \item Vì $f_{\text{partial}} = 1.3095 \le f_{0.05}(9, 233) = 1.9202$, chưa bác bỏ $H_0$, loại $9$ biến không mất thông tin có ý nghĩa.
+    \item \textbf{Quy tắc loại lùi ($\alpha = 5\%$):} Ở mỗi bước, loại biến có $|t_0| \le t_{0.025}(n-p)$ nhỏ nhất và ước lượng lại mô hình.
+    \item \textbf{Lộ trình $9$ bước:} Lần lượt loại \texttt{Knee}, \texttt{Height}, \texttt{Chest}, \texttt{Ankle}, \texttt{Biceps}, \texttt{Hip}, \texttt{Thigh}, \texttt{Age}, \texttt{Neck}.
+    \item \textbf{Mô hình dừng ($k = 4$):} Giữ lại \texttt{Weight}, \texttt{Abdomen}, \texttt{Forearm} và \texttt{Wrist}, đều thỏa $|t_0| > t_{0.025}(242) = 1.9698$.
+    \item \textbf{Hiệu quả:} Vượt trội hồi quy đơn \texttt{Abdomen} ($R^2_{\text{adj}}$ tăng $7.03\%$) và chỉ kém mô hình $13$ biến $0.31\%$ dù giảm $9$ biến đo.
 \end{itemize}
 \end{column}
-\begin{column}{0.50\textwidth}
+\begin{column}{0.52\textwidth}
 \centering
-\includegraphics[width=0.96\textwidth]{fig04_backward_selection.png}
-\vspace{2pt}\\
-\textbf{Đối chiếu với hồi quy đơn theo \texttt{Abdomen}:}\\[2pt]
+\includegraphics[width=0.98\textwidth]{fig04_backward_selection.png}
+\vspace{3pt}\\
+\textbf{So sánh 3 mô hình trên $n = 247$:}\\[2pt]
 \setlength{\tabcolsep}{3.5pt}
-\resizebox{0.96\linewidth}{!}{%
+\resizebox{0.98\linewidth}{!}{%
 \begin{tabular}{lccccc}
 \toprule
-\textbf{Mô hình} & $k$ & $R^2$ & $R^2_{\text{adj}}$ & $s$, \% & $f_0$ \\
+\textbf{Mô hình} & $k$ & $R^2$ & $R^2_{\text{adj}}$ & $s$ (\%) & $f_0$ \\
 \midrule
 Đơn \texttt{Abdomen} & 1  & 0.6564 & 0.6550 & 4.859 & 467.97 \\
 \textbf{Bội rút gọn} & \textbf{4} & \textbf{0.7298} & \textbf{0.7253} & \textbf{4.336} & \textbf{163.37} \\
@@ -38,24 +33,30 @@ Bội đầy đủ           & 13 & 0.7428 & 0.7284 & 4.311 & 51.75 \\
 \end{columns}
 \end{frame}
 
-\begin{frame}{Quy trình tính và kiểm định toàn mô hình rút gọn}
+\begin{frame}{Phương trình và kiểm định toàn mô hình rút gọn}
 \scriptsize
+\begin{block}{Phương trình thực nghiệm tối ưu ($k = 4$, $R^2 = 72.98\%$, $R^2_{\text{adj}} = 72.53\%$)}
+\[
+    \widehat{\text{BodyFat}} = -34.2872 - 0.1349\,\text{Weight} + 0.9890\,\text{Abdomen} + 0.4643\,\text{Forearm} - 1.4963\,\text{Wrist}
+\]
+\end{block}
+\vspace{4pt}
 \begin{columns}[T,onlytextwidth]
-\begin{column}{0.49\textwidth}
-\begin{block}{Các bước tính thành phần mô hình 4 biến}
+\begin{column}{0.47\textwidth}
+\begin{block}{Kiểm định $F$ toàn mô hình ($\alpha = 5\%$)}
 \setlength{\itemsep}{3pt}
-\begin{enumerate}
-    \item Lập lại ma trận $\bfsy{X}_{247 \times 5}$ gồm cột $1$ và $4$ biến \texttt{Weight}, \texttt{Abdomen}, \texttt{Forearm}, \texttt{Wrist}.
-    \item Tính $\bfsy{X}^\top \bfsy{X}$, nghịch đảo $\bfsy{C} = (\bfsy{X}^\top \bfsy{X})^{-1}$ bằng khử Gauss-Jordan và giải $\hat{\bfsy{\beta}} = \bfsy{C}\bfsy{X}^\top \bfsy{y}$.
-    \item Tính $\hat{\bfsy{y}}$, phần dư $\bfsy{e}$, suy ra $\mathrm{SSR} = 12284.83$, $\mathrm{SSE} = 4549.41$, $\mathrm{MSE} = 18.80$ và $s = 4.3358\%$.
-    \item Tính $f_0 = 163.3691$, $R^2 = 0.7298$, $R^2_{\text{adj}} = 0.7253$, sai số chuẩn $\operatorname{se}(\hat{\beta}_j)$, $t_0$, KTC $95\%$ và $\mathrm{VIF}_j$.
-\end{enumerate}
+\begin{itemize}
+    \item $H_0: \beta_{\text{Weight}} = \beta_{\text{Abdomen}} = \beta_{\text{Forearm}} = \beta_{\text{Wrist}} = 0$.
+    \item Thống kê $f_0 = \dfrac{3071.21}{18.80} = 163.3691$.
+    \item Ngưỡng tới hạn $f_{0.05}(4, 242) = 2.4089$.
+    \item \textbf{Kết luận:} $f_0 > 2.4089 \Rightarrow$ bác bỏ $H_0$, mô hình $4$ biến có ý nghĩa thống kê rất cao.
+\end{itemize}
 \end{block}
 \end{column}
-\begin{column}{0.48\textwidth}
-\begin{block}{Bảng ANOVA và kiểm định $F$ toàn mô hình}
+\begin{column}{0.50\textwidth}
+\begin{block}{Bảng ANOVA mô hình rút gọn ($n = 247$)}
 \centering
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{3.5pt}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{lrrrr}
 \toprule
@@ -69,30 +70,22 @@ Tổng    & 16834.24 & 246 & & \\
 }
 \raggedright
 \vspace{4pt}
-\setlength{\itemsep}{2pt}
 \begin{itemize}
-    \item Vì $f_0 = 163.3691 > f_{0.05}(4, 242) = 2.4089$, bác bỏ $H_0$, mô hình có ý nghĩa thống kê.
-    \item So với mô hình $13$ biến, $R^2_{\text{adj}}$ chỉ giảm $0.0031$ nhưng tiết kiệm $9$ biến đo lường.
+    \item Sai số chuẩn ước lượng $s = \sqrt{18.80} = 4.3358\%$, rất sát mô hình đầy đủ ($4.3111\%$).
 \end{itemize}
 \end{block}
 \end{column}
 \end{columns}
 \end{frame}
 
-\begin{frame}{Phương trình, khoảng tin cậy và diễn giải mô hình rút gọn}
+\begin{frame}{Kiểm định hệ số, KTC 95\% và diễn giải mô hình rút gọn}
 \scriptsize
-\begin{block}{Phương trình thực nghiệm, $f_0 = 163.3691 > 2.4089$, $R^2_{\text{adj}} = 72.53\%$}
-\[
-    \widehat{\text{BodyFat}} = -34.2872 - 0.1349\,\text{Weight} + 0.9890\,\text{Abdomen} + 0.4643\,\text{Forearm} - 1.4963\,\text{Wrist}
-\]
-\end{block}
-\vspace{2pt}
 \begin{columns}[T,onlytextwidth]
-\begin{column}{0.56\textwidth}
+\begin{column}{0.55\textwidth}
 \begin{itemize}
-    \item Khoảng tin cậy $95\%$ cho $\beta_j$: $\hat{\beta}_j \pm t_{\alpha/2}(n-p)\operatorname{se}(\hat{\beta}_j)$ với $t_{0.025}(242) = 1.9698$.
+    \item KTC $95\%$ cho $\beta_j$: $\hat{\beta}_j \pm t_{0.025}(242)\operatorname{se}(\hat{\beta}_j)$ với $t_{0.025}(242) = 1.9698$.
 \end{itemize}
-\vspace{-4pt}
+\vspace{-2pt}
 \begin{table}
 \centering
 \setlength{\tabcolsep}{3pt}
@@ -101,23 +94,23 @@ Tổng    & 16834.24 & 246 & & \\
 \toprule
 \textbf{Biến} & $\hat{\beta}_j$ & $t_0$ & \textbf{KTC 95\%} & $\mathrm{VIF}$ \\
 \midrule
-\texttt{Intercept} & $-34.2872$ & $-4.6787$ & $[-48.72,\, -19.85]$ & \\
-\texttt{Weight}    & $-0.1349$  & $-5.4274$ & $[-0.18,\, -0.09]$   & 6.851 \\
-\texttt{Abdomen}   & $0.9890$   & $17.5279$ & $[0.88,\, 1.10]$     & 4.772 \\
-\texttt{Forearm}   & $0.4643$   & $2.5503$  & $[0.11,\, 0.82]$     & 1.759 \\
-\texttt{Wrist}     & $-1.4963$  & $-3.3199$ & $[-2.38,\, -0.61]$   & 2.272 \\
+\texttt{Intercept} & $-34.2872$ & $-4.6787$ & $[-48.72;\, -19.85]$ & --- \\
+\texttt{Weight}    & $-0.1349$  & $-5.4274$ & $[-0.18;\, -0.09]$   & 6.851 \\
+\texttt{Abdomen}   & $0.9890$   & $17.5279$ & $[0.88;\, 1.10]$     & 4.772 \\
+\texttt{Forearm}   & $0.4643$   & $2.5503$  & $[0.11;\, 0.82]$     & 1.759 \\
+\texttt{Wrist}     & $-1.4963$  & $-3.3199$ & $[-2.38;\, -0.61]$   & 2.272 \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 \end{column}
-\begin{column}{0.41\textwidth}
-\setlength{\itemsep}{3pt}
+\begin{column}{0.42\textwidth}
+\setlength{\itemsep}{3.5pt}
 \begin{itemize}
     \item Cả $4$ biến đều có $|t_0| > 1.9698$ và $\mathrm{VIF} < 10$, chấm dứt đa cộng tuyến nghiêm trọng.
-    \item Khi cố định các biến khác: \texttt{Abdomen} tăng $1\text{ cm}$ làm mỡ tăng $0.99\%$, \texttt{Forearm} tăng $1\text{ cm}$ làm mỡ tăng $0.46\%$.
-    \item Khi cố định các biến khác: \texttt{Weight} tăng $1\text{ lbs}$ làm mỡ giảm $0.13\%$, \texttt{Wrist} tăng $1\text{ cm}$ làm mỡ giảm $1.50\%$.
-    \item $\hat{\beta}_0 = -34.29$ nằm ngoài miền quan sát nên không mang ý nghĩa sinh học trực tiếp.
+    \item Khi cố định các biến khác: \texttt{Abdomen} tăng $1\text{ cm}$ làm mỡ tăng $0.99\%$; \texttt{Forearm} tăng $1\text{ cm}$ làm mỡ tăng $0.46\%$.
+    \item \texttt{Weight} tăng $1\text{ lbs}$ làm mỡ giảm $0.13\%$ (tăng khối cơ/xương); \texttt{Wrist} tăng $1\text{ cm}$ làm mỡ giảm $1.50\%$.
+    \item $\hat{\beta}_0 = -34.29$ nằm ngoài miền quan sát nên không có ý nghĩa sinh học trực tiếp.
 \end{itemize}
 \end{column}
 \end{columns}

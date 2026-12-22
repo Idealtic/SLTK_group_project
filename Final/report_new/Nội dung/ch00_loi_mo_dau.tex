@@ -1,16 +1,16 @@
 \thispagestyle{empty}
 \section*{Lời mở đầu}
 
-Trong y học dự phòng và đánh giá sức khỏe chuyển hóa, tỷ lệ mỡ cơ thể là một chỉ số sinh trắc học quan trọng. Tuy nhiên, phép đo tỷ trọng cơ thể trực tiếp bằng phương pháp cân dưới nước (nguyên lý Archimedes) đòi hỏi trang thiết bị chuyên dụng, quy trình phức tạp và chi phí cao. Do đó, việc xây dựng các mô hình thống kê nhằm ước lượng tỷ lệ mỡ cơ thể thông qua các chỉ số nhân trắc học đơn giản (như cân nặng và chu vi các vùng cơ thể) mang lại ý nghĩa thiết thực về cả mặt học thuật lẫn ứng dụng.
+Tỷ lệ mỡ cơ thể là chỉ số sinh trắc học quan trọng trong đánh giá sức khỏe, nhưng phép đo trực tiếp bằng cân dưới nước đòi hỏi thiết bị chuyên dụng và chi phí cao. Xây dựng mô hình hồi quy dự báo tỷ lệ mỡ cơ thể từ các chỉ số nhân trắc đơn giản mang lại giá trị ứng dụng thiết thực.
 
-Xuất phát từ bài toán thực tiễn đó, nhóm thực hiện báo cáo cuối kỳ học phần Suy luận thống kê (MI3031) với đề tài \textbf{``Phân tích mối quan hệ giữa tỷ lệ mỡ cơ thể và các chỉ số nhân trắc học''}. Trên cơ sở bộ dữ liệu gồm $252$ quan sát nam giới trưởng thành và $15$ biến định lượng, báo cáo trình bày quy trình phân tích hồi quy tuyến tính bội một cách hệ thống và chặt chẽ:
+Trong báo cáo cuối kỳ học phần Suy luận thống kê (MI3031) với đề tài \textbf{``Phân tích mối quan hệ giữa tỷ lệ mỡ cơ thể và các chỉ số nhân trắc học''}, nhóm áp dụng mô hình hồi quy tuyến tính bội trên tập dữ liệu $252$ nam giới trưởng thành gồm $15$ biến định lượng theo 4 nội dung chính:
 \begin{itemize}
-    \item Kiểm tra tính nhất quán nội tại dựa trên công thức Siri (1956) và tính hợp lý sinh học để loại bỏ $5$ quan sát sai lệch, thu được tập dữ liệu sạch gồm $n = 247$ quan sát và $k = 13$ biến giải thích.
-    \item Hệ thống hóa cơ sở lý thuyết hồi quy tuyến tính bội dưới dạng ma trận cùng hai phần lý thuyết bổ sung về chẩn đoán đa cộng tuyến ($\mathrm{VIF}$), kiểm định $F$ từng phần (Nested $F$-test), khoảng tin cậy và khoảng dự báo.
-    \item Ước lượng và kiểm định mô hình đầy đủ ($k = 13$), nhận diện hiện tượng đa cộng tuyến nghiêm trọng giữa các biến kích thước cơ thể, sau đó áp dụng phương pháp loại lùi (Backward Elimination) để lựa chọn mô hình rút gọn tối ưu gồm $4$ biến (\texttt{Weight}, \texttt{Abdomen}, \texttt{Forearm}, \texttt{Wrist}).
-    \item Minh họa ứng dụng dự báo kèm khoảng tin cậy $95\%$ và khoảng dự báo $95\%$, đồng thời kiểm tra hệ thống từng điều kiện của Giả thiết 1 và Giả thiết 2 trên cả hai mô hình.
+    \item Kiểm tra và làm sạch dữ liệu theo công thức Siri~\cite{siri1956}, thu được $n = 247$ quan sát hợp lệ và $k = 13$ biến giải thích.
+    \item Hệ thống hóa lý thuyết hồi quy tuyến tính bội~\cite{thuy2026}, kết hợp hệ số phóng đại phương sai ($\mathrm{VIF}$) và công thức dự báo~\cite{montgomery2021}.
+    \item Ước lượng mô hình đầy đủ $13$ biến, nhận diện đa cộng tuyến và rút gọn bằng phương pháp loại lùi còn $4$ biến tối ưu (\texttt{Weight}, \texttt{Abdomen}, \texttt{Forearm}, \texttt{Wrist}).
+    \item Ứng dụng dự báo kèm khoảng tin cậy $95\%$, khoảng dự báo $95\%$ và hậu kiểm các giả thiết hồi quy qua phần dư chuẩn hóa.
 \end{itemize}
 
-Nhằm bảo đảm tính minh bạch và bám sát nền tảng toán thống kê của học phần, toàn bộ thuật toán từ xử lý ma trận, giải hệ phương trình chuẩn, ước lượng bình phương cực tiểu đến các kiểm định giả thuyết đều được nhóm tự cài đặt thủ công bằng ngôn ngữ Python và kiểm chứng chéo độ chính xác với thư viện \texttt{NumPy}. Nhóm xin trân trọng cảm ơn PGS.TS Nguyễn Thị Thu Thuỷ đã tận tình giảng dạy và định hướng kiến thức nền tảng để nhóm hoàn thành báo cáo cuối kỳ này.
+Toàn bộ phép tính ma trận, ước lượng bình phương cực tiểu và kiểm định thống kê được nhóm tự lập trình thủ công bằng Python và kiểm chứng chéo với thư viện \texttt{NumPy}. Nhóm xin chân thành cảm ơn PGS.TS Nguyễn Thị Thu Thuỷ đã tận tình giảng dạy và hướng dẫn trong suốt học phần.
 
 \clearpage

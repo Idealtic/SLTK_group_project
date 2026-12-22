@@ -3,7 +3,7 @@
 \begin{frame}{Chẩn đoán trực quan phần dư mô hình rút gọn}
 \scriptsize
 \begin{itemize}
-    \item Đối chiếu phần dư $e_i = y_i - \hat{y}_i$ và phần dư chuẩn hóa $d_i = \dfrac{e_i}{s}$ trên mô hình rút gọn $4$ biến.
+    \item Đối chiếu phần dư $e_i = y_i - \hat{y}_i$ và phần dư chuẩn hóa $d_i = \dfrac{e_i}{s}$ trên mô hình rút gọn $k = 4$.
 \end{itemize}
 \vspace{-2pt}
 \begin{center}
@@ -11,39 +11,39 @@
 \end{center}
 \vspace{-4pt}
 \begin{itemize}
-    \setlength{\itemsep}{1pt}
-    \item \textbf{Tính chuẩn, GT 1.3:} Phần dư chuẩn hóa trên biểu đồ Q-Q bám sát đường thẳng lý thuyết, chỉ lệch nhẹ ở hai đuôi.
-    \item \textbf{Kỳ vọng $0$ và phương sai đồng nhất, GT 1.2, 2.2, 2.3:} Các điểm $(\hat{y}_i, d_i)$ rải ngẫu nhiên quanh đường $0$, không có dạng phễu hay phi tuyến.
-    \item \textbf{Ngoại lai:} Có $237/247$ quan sát, tương đương $95.95\%$, thỏa mãn $|d_i| \le 2$ và không có quan sát nào vượt ngưỡng $\pm 3$.
+    \setlength{\itemsep}{1.5pt}
+    \item \textbf{Tính chuẩn:} Phần dư chuẩn hóa trên biểu đồ Q-Q bám sát đường thẳng lý thuyết, chỉ lệch nhẹ ở hai đuôi.
+    \item \textbf{Kỳ vọng $0$ và phương sai đồng nhất:} Các điểm $(\hat{y}_i, d_i)$ rải đều quanh đường $0$, không có dạng phễu hay cong phi tuyến.
+    \item \textbf{Ngoại lai:} $237/247$ quan sát ($95.95\%$) thỏa $|d_i| \le 2$ và không có quan sát nào vượt $\pm 3$.
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Tổng hợp kiểm tra giả thiết sai số sau hồi quy}
+\begin{frame}{Tổng hợp kiểm tra giả thiết hồi quy}
 \scriptsize
 \setlength{\itemsep}{3pt}
 \begin{itemize}
-    \item \textbf{Giả thiết 1 và 2.2, 2.3:} Sai số $\varepsilon_i \sim \mathrm{NID}(0, \sigma^2)$ độc lập, kỳ vọng $E(\bfsy{\varepsilon}\mid\bfsy{X}) = \bfsy{0}$, phương sai đồng nhất $E(\bfsy{\varepsilon}\bfsy{\varepsilon}^\top\mid\bfsy{X}) = \sigma^2 \bfsy{I}_n$ và tuân theo phân phối chuẩn.
-    \item Đối chiếu kết quả hậu kiểm sau hồi quy từ phần dư $e_i = y_i - \hat{y}_i$ và phần dư chuẩn hóa $d_i = \dfrac{e_i}{s}$:
+    \item Hậu kiểm các điều kiện của mô hình hồi quy tuyến tính cổ điển ($\varepsilon_i \sim \mathrm{NID}(0, \sigma^2)$, mẫu ngẫu nhiên, $(\bfsy{X}^\top\bfsy{X})^{-1}$ tồn tại):
 \end{itemize}
-\vspace{2pt}
+\vspace{3pt}
 \centering
 \setlength{\tabcolsep}{4pt}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{lcccc}
 \toprule
-\textbf{Giả thiết} & \textbf{Tiêu chuẩn kiểm tra} & \textbf{Đầy đủ $k = 13$} & \textbf{Rút gọn $k = 4$} & \textbf{Kết luận} \\
+\textbf{Giả thiết} & \textbf{Tiêu chuẩn kiểm tra} & \textbf{Đầy đủ ($k = 13$)} & \textbf{Rút gọn ($k = 4$)} & \textbf{Kết luận} \\
 \midrule
-GT 1.1, 2.3 Độc lập & Mẫu cắt ngang, trùng lặp & $n = 247$, trùng $= 0$ & $n = 247$, trùng $= 0$ & Đạt \\
-GT 1.2, 2.2 $E(\bfsy{\varepsilon}\mid\bfsy{X})=\bfsy{0}$ & $\bar{e}$ và đồ thị $(\hat{y}_i, d_i)$ & $\bar{e} = -4.32\times 10^{-11}$ & $-2.28\times 10^{-12}$, đối xứng & Đạt \\
-GT 1.2, 2.3 Phương sai & Đồ thị $(\hat{y}_i, d_i)$ & Chưa lập đồ thị riêng & Dải ổn định, không phễu & Đạt, $k = 4$ \\
-GT 1.3 Tính chuẩn & Q-Q plot, $|d_i|\le 2$, $\max|d_i|$ & $96.76\%$, $2.59$ & $95.95\%$, $2.43$ & Đạt \\
+Mẫu ngẫu nhiên, độc lập & Cắt ngang, trùng lặp & $n = 247$, trùng $= 0$ & $n = 247$, trùng $= 0$ & Đạt \\
+Khả nghịch, đa cộng tuyến & $(\bfsy{X}^\top\bfsy{X})^{-1}$, $\mathrm{VIF}_{\max}$ & Khả nghịch, $43.693$ & Khả nghịch, $6.851$ & Đạt ($k = 4$) \\
+Kỳ vọng sai số bằng $0$ & $\bar{e}$ và đồ thị $(\hat{y}_i, d_i)$ & $-4.32\times 10^{-11}$ & $-2.28\times 10^{-12}$, đối xứng & Đạt \\
+Phương sai đồng nhất & Đồ thị $(\hat{y}_i, d_i)$ & Không vẽ riêng & Dải ổn định, không phễu & Đạt ($k = 4$) \\
+Phân phối chuẩn & Q-Q plot, $|d_i|\le 2$, $\max|d_i|$ & $96.76\%$, $2.59$ & $95.95\%$, $2.43$ & Đạt \\
 \bottomrule
 \end{tabular}%
 }
 \raggedright
-\vspace{4pt}
+\vspace{6pt}
 \begin{itemize}
-    \item Các giả thiết sai số đều thỏa mãn trên mô hình rút gọn $k = 4$, không có ngoại lai vượt ngưỡng $\pm 3$, khẳng định tính hợp lệ cho suy luận thống kê và dự báo.
+    \item Toàn bộ giả thiết đều thỏa mãn trên mô hình rút gọn $k = 4$, khẳng định tính hợp lệ cho các kiểm định và dự báo.
 \end{itemize}
 \end{frame}
 
@@ -59,7 +59,7 @@ GT 1.3 Tính chuẩn & Q-Q plot, $|d_i|\le 2$, $\max|d_i|$ & $96.76\%$, $2.59$ &
         \item KTC $95\%$ TB nhóm $E(Y \mid \bfsy{x}_0)$: $\hat{y}_0 \pm t_{\alpha/2}(n-p)\sqrt{\mathrm{MSE}\,\bfsy{x}_0^\top \bfsy{C} \bfsy{x}_0}$.
         \item Dự báo $95\%$ cá nhân $y_0$: $\hat{y}_0 \pm t_{\alpha/2}(n-p)\sqrt{\mathrm{MSE}(1 + \bfsy{x}_0^\top \bfsy{C} \bfsy{x}_0)}$.
     \end{itemize}
-    \item Thử nghiệm dự báo trên $3$ hồ sơ thực tế đại diện:
+    \item Thử nghiệm trên $3$ hồ sơ thực tế tại các phân vị $P_{15}, P_{50}, P_{85}$:
 \end{itemize}
 \vspace{-4pt}
 \begin{table}
@@ -68,11 +68,11 @@ GT 1.3 Tính chuẩn & Q-Q plot, $|d_i|\le 2$, $\max|d_i|$ & $96.76\%$, $2.59$ &
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{lcccc}
 \toprule
-\textbf{Hồ sơ} & \textbf{Thực tế, \%} & \textbf{Dự báo, \%} & \textbf{KTC 95\% TB nhóm} & \textbf{Dự báo 95\% cá nhân} \\
+\textbf{Hồ sơ} & \textbf{Thực tế (\%)} & \textbf{Dự báo (\%)} & \textbf{KTC 95\% TB} & \textbf{Dự báo 95\%} \\
 \midrule
-Người 1 (ít mỡ)     & 10.00 & 16.06 & $[15.27,\, 16.85]$ & $[7.49,\, 24.64]$ \\
-Người 2 (trung bình) & 19.30 & 26.52 & $[25.58,\, 27.46]$ & $[17.92,\, 35.11]$ \\
-Người 3 (nhiều mỡ)  & 28.00 & 27.23 & $[26.20,\, 28.27]$ & $[18.63,\, 35.84]$ \\
+Ít mỡ ($P_{15}$)     & 10.00 & 16.06 & $[15.27;\, 16.85]$ & $[7.49;\, 24.64]$ \\
+Trung bình ($P_{50}$) & 19.30 & 26.52 & $[25.58;\, 27.46]$ & $[17.92;\, 35.11]$ \\
+Nhiều mỡ ($P_{85}$)  & 28.00 & 27.23 & $[26.20;\, 28.27]$ & $[18.63;\, 35.84]$ \\
 \bottomrule
 \end{tabular}%
 }
@@ -80,7 +80,7 @@ Người 3 (nhiều mỡ)  & 28.00 & 27.23 & $[26.20,\, 28.27]$ & $[18.63,\, 35.
 \vspace{-4pt}
 \begin{itemize}
     \item Cả $3$ giá trị thực tế đều nằm trong khoảng dự báo $95\%$ cá nhân.
-    \item Khoảng dự báo cá nhân rộng cỡ $\pm 8.59\%$, lớn hơn nhiều so với KTC trung bình nhóm cỡ $\pm 0.94\%$ do chứa thêm sai số riêng từng người $\varepsilon_0$.
+    \item Khoảng dự báo cá nhân ($\approx \pm 8.59\%$) rộng hơn nhiều so với KTC trung bình ($\approx \pm 0.94\%$) do bao gồm sai số riêng $\varepsilon_0$.
 \end{itemize}
 \end{column}
 \begin{column}{0.42\textwidth}
@@ -95,16 +95,16 @@ Người 3 (nhiều mỡ)  & 28.00 & 27.23 & $[26.20,\, 28.27]$ & $[18.63,\, 35.
 \begin{block}{Kết luận chính}
 \setlength{\itemsep}{3pt}
 \begin{itemize}
-    \item Mô hình rút gọn $4$ biến gồm \texttt{Weight}, \texttt{Abdomen}, \texttt{Forearm} và \texttt{Wrist} giải thích $72.98\%$ biến thiên \texttt{BodyFat} với $R^2_{\text{adj}} = 72.53\%$ và $s = 4.34\%$, vượt trội hồi quy đơn $65.50\%$ và tiệm cận mô hình $13$ biến $72.84\%$.
-    \item Đa cộng tuyến nghiêm trọng được xử lý với $\mathrm{VIF}_{\max} = 6.851 < 10$, đồng thời toàn bộ Giả thiết 1 và Giả thiết 2 đều thỏa mãn qua chẩn đoán phần dư chuẩn hóa.
+    \item Mô hình rút gọn $4$ biến (\texttt{Weight}, \texttt{Abdomen}, \texttt{Forearm}, \texttt{Wrist}) giải thích $72.98\%$ biến thiên \texttt{BodyFat} với $R^2_{\text{adj}} = 72.53\%$ và $s = 4.34\%$, vượt trội hồi quy đơn ($65.50\%$) và tiệm cận mô hình $13$ biến ($72.84\%$).
+    \item Đa cộng tuyến nghiêm trọng được loại bỏ ($\mathrm{VIF}_{\max} = 6.851 < 10$); mọi giả thiết sai số đều thỏa mãn qua chẩn đoán phần dư chuẩn hóa.
 \end{itemize}
 \end{block}
 \vspace{4pt}
 \begin{block}{Hạn chế và hướng mở rộng}
 \setlength{\itemsep}{3pt}
 \begin{itemize}
-    \item Dữ liệu chỉ khảo sát nam giới trưởng thành từ $22$ đến $81$ tuổi nên không tổng quát hóa trực tiếp sang nữ giới hay trẻ em.
-    \item Chỉ nên dự báo nội suy trong miền quan sát của các chỉ số nhân trắc, có thể mở rộng thêm số hạng phi tuyến, tương tác hoặc kiểm chứng chéo $K$-Fold.
+    \item Dữ liệu chỉ khảo sát nam giới trưởng thành ($22$--$81$ tuổi) nên không tổng quát hóa trực tiếp sang nữ giới hay trẻ em.
+    \item Chỉ nên dự báo nội suy trong miền quan sát của các biến; có thể mở rộng bằng các số hạng bậc cao hoặc tương tác.
 \end{itemize}
 \end{block}
 \end{frame}

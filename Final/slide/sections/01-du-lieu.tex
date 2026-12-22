@@ -7,8 +7,8 @@
 \setlength{\itemsep}{4pt}
 \begin{itemize}
     \item \textbf{Mục tiêu:} Dự báo tỷ lệ mỡ cơ thể \texttt{BodyFat} từ $13$ chỉ số nhân trắc dễ đo thay cho phép cân dưới nước.
-    \item \textbf{Nguồn dữ liệu:} Kaggle \nolinkurl{fedesoriano/body-fat-prediction-dataset}, từ nghiên cứu của Penrose, Nelson và Fisher năm 1985, chuẩn hóa bởi Johnson năm 1996.
-    \item \textbf{Quy mô:} Gồm $252$ quan sát nam giới trưởng thành và $15$ biến định lượng.
+    \item \textbf{Nguồn dữ liệu:} Kaggle \nolinkurl{fedesoriano/body-fat-prediction-dataset} (Penrose và cs., 1985; Johnson, 1996).
+    \item \textbf{Quy mô:} $252$ nam giới trưởng thành và $15$ biến định lượng.
 \end{itemize}
 \end{column}
 \begin{column}{0.56\textwidth}
@@ -25,7 +25,7 @@
 \texttt{Density} & Tỷ trọng cơ thể & $\text{g/cm}^3$ & Đối chiếu \\
 \texttt{Age} & Độ tuổi & năm & Biến $x_1$ \\
 \texttt{Weight}, \texttt{Height} & Cân nặng, chiều cao & lbs, in & Biến $x_2, x_3$ \\
-\texttt{Neck}, \texttt{Chest}, \texttt{Abdomen}, \texttt{Hip}, \texttt{Thigh}, \texttt{Knee}, \texttt{Ankle}, \texttt{Biceps}, \texttt{Forearm}, \texttt{Wrist} & Chu vi $10$ vùng cơ thể & cm & Biến $x_4$ đến $x_{13}$ \\
+\texttt{Neck}, \texttt{Chest}, \texttt{Abdomen}, \texttt{Hip}, \texttt{Thigh}, \texttt{Knee}, \texttt{Ankle}, \texttt{Biceps}, \texttt{Forearm}, \texttt{Wrist} & Chu vi $10$ vùng cơ thể & cm & Biến $x_4$--$x_{13}$ \\
 \bottomrule
 \end{tabular}%
 }
@@ -36,23 +36,23 @@
 \begin{frame}{Kiểm tra và làm sạch dữ liệu}
 \begin{columns}[c,onlytextwidth]
 \begin{column}{0.45\textwidth}
-\scriptsize
-\setlength{\itemsep}{1.5pt}
-\setlength{\abovedisplayskip}{2pt}
-\setlength{\belowdisplayskip}{2pt}
+\footnotesize
+\setlength{\itemsep}{3pt}
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
 \begin{itemize}
-    \item \textbf{Giả thiết 2.1:} Mẫu cắt ngang độc lập có $0$ giá trị khuyết thiếu và $0$ bản ghi trùng lặp, đảm bảo mẫu ngẫu nhiên $(\bfsy{X}, \bfsy{y})$.
-    \item Theo công thức Siri năm 1956, tỷ trọng \texttt{Density} quy đổi trực tiếp ra tỷ lệ mỡ cơ thể:
+    \item Mẫu cắt ngang độc lập: $0$ giá trị khuyết thiếu và $0$ bản ghi trùng lặp.
+    \item Theo công thức Siri (1956):
     \[
         \text{BodyFat}_{\text{Siri}} = \frac{495}{\text{Density}} - 450
     \]
-    \item Loại \texttt{Density} khỏi tập biến độc lập vì đây là phép đo cân dưới nước mà hồi quy cần thay thế, giữ lại $k = 13$ biến nhân trắc.
-    \item Loại $5$ quan sát lỗi để thu được $247$ quan sát sạch:
+    Loại \texttt{Density} khỏi tập biến độc lập, giữ lại $k = 13$ biến nhân trắc.
+    \item Loại $5$ quan sát lỗi, còn $n = 247$ quan sát sạch:
     \begin{itemize}
         \scriptsize
-        \setlength{\itemsep}{1pt}
-        \item $4$ dòng lệch Siri trên $3\%$ gồm quan sát $47, 75, 95, 181$, trong đó quan sát $181$ có \texttt{BodyFat} $= 0\%$ và quan sát $95$ lệch $17.03\%$.
-        \item $1$ dòng lỗi tại quan sát $41$ có \texttt{Height} $= 29.50$ inch dù nặng $205$ lbs.
+        \setlength{\itemsep}{1.5pt}
+        \item $4$ dòng lệch Siri $> 3\%$ (index $47, 75, 95, 181$; lệch $3.61\%$--$17.03\%$).
+        \item $1$ dòng lỗi chiều cao (index $41$: \texttt{Height} $= 29.50$ inch dù nặng $205$ lbs).
     \end{itemize}
 \end{itemize}
 \end{column}
@@ -66,14 +66,13 @@
 \begin{frame}{Thống kê mô tả và ma trận tương quan mẫu}
 \begin{columns}[c,onlytextwidth]
 \begin{column}{0.45\textwidth}
-\scriptsize
-\setlength{\itemsep}{2pt}
-\setlength{\abovedisplayskip}{2pt}
-\setlength{\belowdisplayskip}{2pt}
+\footnotesize
+\setlength{\itemsep}{3pt}
 \centering
+\textbf{Thống kê mô tả các biến tiêu biểu ($n = 247$)}\\[3pt]
+\scriptsize
 \setlength{\tabcolsep}{3pt}
-\textbf{Thống kê mô tả các biến tiêu biểu}\\[2pt]
-\resizebox{0.88\linewidth}{!}{%
+\resizebox{0.92\linewidth}{!}{%
 \begin{tabular}{lrrrrr}
 \toprule
 \textbf{Biến} & \textbf{TB} & \textbf{ĐLC} & \textbf{Min} & \textbf{Trung vị} & \textbf{Max} \\
@@ -87,17 +86,12 @@
 \end{tabular}%
 }
 \raggedright
-\vspace{0pt}
+\vspace{6pt}
+\footnotesize
 \begin{itemize}
-    \setlength{\itemsep}{1.5pt}
-    \item Hệ số tương quan mẫu:
-    \vspace{-3pt}
-    \[
-        r_{xy} = \frac{\sum\limits_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum\limits_{i=1}^{n}(x_i - \bar{x})^2 \sum\limits_{i=1}^{n}(y_i - \bar{y})^2}}
-    \]
-    \vspace{-3pt}
-    \item \texttt{BodyFat} tương quan mạnh nhất với \texttt{Abdomen} đạt $0.81$, tiếp theo là \texttt{Chest} $0.70$, \texttt{Hip} và \texttt{Weight} $0.61$.
-    \item Mọi biến có độ lệch chuẩn dương, không cặp nào $|r|=1$, nhưng \texttt{Weight} với \texttt{Hip} đạt $0.94$ và \texttt{Chest} với \texttt{Abdomen} $0.91$, cảnh báo đa cộng tuyến.
+    \setlength{\itemsep}{3pt}
+    \item \texttt{BodyFat} tương quan thuận mạnh nhất với \texttt{Abdomen} ($r = 0.81$), tiếp theo là \texttt{Chest} ($0.70$), \texttt{Hip} và \texttt{Weight} ($0.61$).
+    \item Các biến kích thước tương quan chéo rất cao như \texttt{Weight}--\texttt{Hip} ($0.94$) và \texttt{Chest}--\texttt{Abdomen} ($0.91$), cảnh báo đa cộng tuyến.
 \end{itemize}
 \end{column}
 \begin{column}{0.53\textwidth}

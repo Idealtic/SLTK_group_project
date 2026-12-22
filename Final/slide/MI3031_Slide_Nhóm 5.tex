@@ -9,10 +9,10 @@
 \setbeamerfont{section in toc shaded}{size=\Large,series=\mdseries}
 \graphicspath{{pic/}{../outputs/figures/}}
 
-\author[Nhóm 5]{Nhóm 5: Phạm Minh Hoàng - 202419061 \quad Cao Văn Phú - 202419087\\[3pt] GVHD: PGS.TS Nguyễn Thị Thu Thuỷ}
+\author[Nhóm 5]{Nhóm 5: Phạm Minh Hoàng -- 202419061\texorpdfstring{\quad}{, }Cao Văn Phú -- 202419087\texorpdfstring{\\[3pt]}{ -- }GVHD: PGS.TS Nguyễn Thị Thu Thuỷ}
 \title[MI3031, Nhóm 5]{Phân tích mối quan hệ giữa tỷ lệ mỡ cơ thể\\ và các chỉ số nhân trắc học}
 \institute[FaMI, HUST]{
-  Khoa Toán - Tin, Đại học Bách khoa Hà Nội
+  Khoa Toán -- Tin, Đại học Bách khoa Hà Nội
 }
 \date{Hà Nội, 12/2026}
 
@@ -21,7 +21,7 @@
 
 \begin{document}
 
-{\usebackgroundtemplate{\includegraphics{pic/FAMI_background.pdf}}
+{\IfFileExists{pic/FAMI_background.pdf}{\usebackgroundtemplate{\includegraphics{pic/FAMI_background.pdf}}}{}
 \begin{frame}[plain]
     \titlepage
     \begin{figure}[htpb]
@@ -45,10 +45,10 @@
 \begin{frame}{Tài liệu tham khảo}
     \footnotesize
     \begin{thebibliography}{9}
-        \bibitem{thuy2026} Nguyễn Thị Thu Thuỷ (2026). \emph{Bài giảng Suy luận thống kê MI3031, Chương 4: Hồi quy và Tương quan}. Khoa Toán - Tin, ĐHBK Hà Nội.
+        \bibitem{thuy2026} Nguyễn Thị Thu Thuỷ (2026). \emph{Bài giảng Suy luận thống kê MI3031, Chương 4: Hồi quy và Tương quan}. Khoa Toán -- Tin, ĐHBK Hà Nội.
         \bibitem{montgomery2021} D. C. Montgomery, E. A. Peck, G. G. Vining (2021). \emph{Introduction to Linear Regression Analysis}, 6th ed. Wiley.
         \bibitem{kutner2005} M. H. Kutner, C. J. Nachtsheim, J. Neter, W. Li (2005). \emph{Applied Linear Statistical Models}, 5th ed. McGraw-Hill.
-        \bibitem{siri1956} W. E. Siri (1956). Gross composition of the body. \emph{Adv. Biol. Med. Phys.}, 4, tr. 239 đến 280.
+        \bibitem{siri1956} W. E. Siri (1956). Gross composition of the body. \emph{Adv. Biol. Med. Phys.}, 4, tr. 239--280.
         \bibitem{johnson1996} K. W. Penrose, A. G. Nelson, A. G. Fisher (1985), R. W. Johnson (1996). Body Fat Prediction Dataset, \emph{J. Statistics Education}, 4(1), Kaggle: \nolinkurl{fedesoriano/body-fat-prediction-dataset}.
     \end{thebibliography}
 \end{frame}

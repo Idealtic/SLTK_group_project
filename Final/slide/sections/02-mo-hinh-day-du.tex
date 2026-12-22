@@ -7,13 +7,13 @@
 \begin{columns}[T,onlytextwidth]
 \begin{column}{0.47\textwidth}
 \begin{block}{Mô hình ma trận và công thức LSE}
-\setlength{\itemsep}{2pt}
+\setlength{\itemsep}{2.5pt}
 \begin{itemize}
     \item Với $n = 247$, $k = 13$, $p = 14$:
     \[
-        \bfsy{y} = \bfsy{X}\bfsy{\beta} + \bfsy{\varepsilon}
+        \bfsy{y} = \bfsy{X}\bfsy{\beta} + \bfsy{\varepsilon}, \qquad \varepsilon_i \sim \mathrm{NID}(0, \sigma^2)
     \]
-    \item \textbf{Giả thiết 2.4:} Mọi biến không phải hằng số và tồn tại $\bfsy{C} = (\bfsy{X}^\top \bfsy{X})^{-1}$, đã kiểm chứng bằng khử Gauss-Jordan.
+    \item Không đa cộng tuyến hoàn hảo: tồn tại $\bfsy{C} = (\bfsy{X}^\top \bfsy{X})^{-1}$, đã kiểm chứng bằng khử Gauss--Jordan.
     \item Ước lượng LSE và phương sai sai số:
     \[
         \hat{\bfsy{\beta}} = (\bfsy{X}^\top \bfsy{X})^{-1}\bfsy{X}^\top \bfsy{y}, \quad s^2 = \mathrm{MSE} = \frac{\mathrm{SSE}}{n - p}
@@ -26,14 +26,14 @@
 \end{block}
 \end{column}
 \begin{column}{0.50\textwidth}
-\begin{block}{Các bước tính thành phần mô hình 13 biến}
+\begin{block}{Quy trình tính thủ công bằng Python}
 \setlength{\itemsep}{3pt}
 \begin{enumerate}
-    \item Lập ma trận thiết kế $\bfsy{X}_{247 \times 14}$ gồm cột $1$ cùng $13$ biến nhân trắc và vector $\bfsy{y}_{247 \times 1}$.
-    \item Tính $\bfsy{X}^\top \bfsy{X}$, $\bfsy{X}^\top \bfsy{y}$ và nghịch đảo $\bfsy{C} = (\bfsy{X}^\top \bfsy{X})^{-1}$ bằng khử Gauss-Jordan.
+    \item Lập ma trận thiết kế $\bfsy{X}_{247 \times 14}$ và vector $\bfsy{y}_{247 \times 1}$.
+    \item Tính $\bfsy{X}^\top \bfsy{X}$, $\bfsy{X}^\top \bfsy{y}$ và nghịch đảo $\bfsy{C} = (\bfsy{X}^\top \bfsy{X})^{-1}$ bằng khử Gauss--Jordan.
     \item Giải $\hat{\bfsy{\beta}} = \bfsy{C}\bfsy{X}^\top \bfsy{y}$, suy ra dự báo $\hat{\bfsy{y}} = \bfsy{X}\hat{\bfsy{\beta}}$ và phần dư $\bfsy{e} = \bfsy{y} - \hat{\bfsy{y}}$.
     \item Tính $\mathrm{SST} = 16834.24$, $\mathrm{SSR} = 12503.86$, $\mathrm{SSE} = 4330.37$, suy ra $\mathrm{MSE} = 18.59$ và $s = 4.3111\%$.
-    \item Tính thống kê $f_0$, độ phù hợp $R^2$, $R^2_{\text{adj}}$, sai số chuẩn $\operatorname{se}(\hat{\beta}_j) = \sqrt{s^2 C_{jj}}$, $t_0$ và $\mathrm{VIF}_j$.
+    \item Tính thống kê $f_0$, $R^2$, $R^2_{\text{adj}}$, sai số chuẩn $\operatorname{se}(\hat{\beta}_j) = \sqrt{s^2 C_{jj}}$, $t_0$ và $\mathrm{VIF}_j$.
 \end{enumerate}
 \end{block}
 \end{column}
@@ -54,11 +54,11 @@
 \vspace{2pt}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{0.46\textwidth}
-\setlength{\itemsep}{2pt}
+\setlength{\itemsep}{2.5pt}
 \begin{itemize}
-    \item \textbf{Kiểm định $F$ toàn mô hình:} Giả thuyết $H_0: \beta_1 = \dots = \beta_{13} = 0$, tiêu chuẩn $F_0 = \dfrac{\mathrm{MSR}}{\mathrm{MSE}} \sim F(k, n-p)$.
-    \item Vì $f_0 = 51.7525 > f_{0.05}(13, 233) = 1.7623$, bác bỏ $H_0$, mô hình có ý nghĩa thống kê.
-    \item Mô hình đạt $R^2 = 0.7428$, $R^2_{\text{adj}} = 0.7284$ và sai số chuẩn $s = 4.3111\%$.
+    \item \textbf{Kiểm định $F$ toàn mô hình:} $H_0: \beta_1 = \dots = \beta_{13} = 0$, $F_0 = \dfrac{\mathrm{MSR}}{\mathrm{MSE}} \sim F(13, 233)$.
+    \item Vì $f_0 = 51.7525 > f_{0.05}(13, 233) = 1.7623$, bác bỏ $H_0$: mô hình có ý nghĩa thống kê.
+    \item Độ phù hợp: $R^2 = 0.7428$, $R^2_{\text{adj}} = 0.7284$, $s = 4.3111\%$.
 \end{itemize}
 \end{column}
 \begin{column}{0.51\textwidth}
@@ -86,7 +86,7 @@ Tổng    & 16834.24 & 246 & & \\
 \begin{block}{Kiểm định $t$ từng phần}
 \setlength{\itemsep}{4pt}
 \begin{itemize}
-    \item Kiểm định đóng góp riêng của biến $x_j$ với giả thuyết $H_0: \beta_j = 0$ và sai số chuẩn $\operatorname{se}(\hat{\beta}_j) = \sqrt{s^2 C_{jj}}$:
+    \item Kiểm định đóng góp riêng của biến $x_j$ với giả thuyết $H_0: \beta_j = 0$ và $\operatorname{se}(\hat{\beta}_j) = \sqrt{s^2 C_{jj}}$:
     \[
         T_0 = \frac{\hat{\beta}_j}{\operatorname{se}(\hat{\beta}_j)} \sim t(n-p)
     \]
@@ -102,7 +102,7 @@ Tổng    & 16834.24 & 246 & & \\
     \[
         \mathrm{VIF}_j = \frac{1}{1 - R_j^2}
     \]
-    \item Ngưỡng $\mathrm{VIF}_j > 5$ đáng lưu ý và $\mathrm{VIF}_j > 10$ là đa cộng tuyến nghiêm trọng, làm phình $C_{jj}$, tăng $\operatorname{se}(\hat{\beta}_j)$, thu nhỏ $|t_0|$ và nhiễu dấu hệ số.
+    \item $\mathrm{VIF}_j > 5$ đáng lưu ý; $\mathrm{VIF}_j > 10$ là đa cộng tuyến nghiêm trọng, làm tăng $\operatorname{se}(\hat{\beta}_j)$, giảm $|t_0|$ và gây đảo dấu hệ số.
 \end{itemize}
 \end{block}
 \end{column}
@@ -117,7 +117,7 @@ Tổng    & 16834.24 & 246 & & \\
 \footnotesize
 \setlength{\itemsep}{3pt}
 \begin{itemize}
-    \item Chỉ $3/13$ biến có ý nghĩa riêng lẻ gồm \texttt{Abdomen} với $t_0 = 10.67$, \texttt{Wrist} với $t_0 = -3.08$ và \texttt{Forearm} với $t_0 = 2.18$, còn $10$ biến có $|t_0| \le 1.9702$.
-    \item Có $4$ biến $\mathrm{VIF} > 10$ gồm \texttt{Weight} đạt $43.69$, \texttt{Hip} $14.30$, \texttt{Abdomen} $12.64$ và \texttt{Chest} $10.10$, lý giải nghịch lý $F$-test mạnh nhưng $10$ biến mất ý nghĩa và đảo dấu nên cần rút gọn mô hình.
+    \item Chỉ $3/13$ biến có ý nghĩa riêng lẻ gồm \texttt{Abdomen} ($t_0 = 10.67$), \texttt{Wrist} ($-3.08$) và \texttt{Forearm} ($2.18$); $10$ biến còn lại có $|t_0| \le 1.9702$.
+    \item $4$ biến có $\mathrm{VIF} > 10$: \texttt{Weight} ($43.69$), \texttt{Hip} ($14.30$), \texttt{Abdomen} ($12.64$) và \texttt{Chest} ($10.10$) $\Rightarrow$ cần rút gọn mô hình.
 \end{itemize}
 \end{frame}

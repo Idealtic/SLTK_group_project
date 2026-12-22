@@ -33,20 +33,20 @@ Fedesoriano (2021), \textit{Body Fat Prediction Dataset}, Kaggle: \url{https://w
 \centering
 \small
 \caption{Bảng phân công nhiệm vụ và mức độ đóng góp của Nhóm 5}
-\begin{tabular}{L{3.1cm} C{2.0cm} C{2.0cm} L{6.2cm} C{1.5cm}}
+\begin{tabular}{L{3.0cm} C{2.0cm} C{1.9cm} L{5.7cm} C{1.5cm}}
 \toprule
 \textbf{Thành viên} & \textbf{MSSV} & \textbf{Vai trò} & \textbf{Nhiệm vụ chính} & \textbf{Đóng góp} \\
 \midrule
-Phạm Minh Hoàng & 202419061 & Thành viên & Kiểm tra và làm sạch dữ liệu; lập trình mô-đun tính toán LSE, ANOVA, kiểm định $t$, $\mathrm{VIF}$ và Nested $F$-test; kiểm chứng chéo với NumPy; hoàn thiện Báo cáo \LaTeX. & 50\% \\
+Phạm Minh Hoàng & 202419061 & Thành viên & Làm sạch dữ liệu; lập trình LSE, ANOVA, kiểm định $t$, $\mathrm{VIF}$ và kiểm chứng chéo với NumPy; hoàn thiện Báo cáo \LaTeX. & 50\% \\
 \midrule
-Cao Văn Phú & 202419087 & Thành viên & Thực hiện Backward Elimination; lập trình tính KTC và khoảng dự báo; trực quan hóa 6 biểu đồ phân tích phần dư; biên soạn và hiệu chỉnh Slide thuyết trình. & 50\% \\
+Cao Văn Phú & 202419087 & Thành viên & Thực hiện Backward Elimination; tính KTC và khoảng dự báo; vẽ 6 biểu đồ chẩn đoán; biên soạn Slide thuyết trình. & 50\% \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection*{B. Kiến trúc mã nguồn và hướng dẫn chạy lại}
+\subsection*{B. Mã nguồn và cách chạy lại}
 \begin{itemize}
-    \item Toàn bộ tính toán được đóng gói trong tệp duy nhất \nolinkurl{multiple_regression_bodyfat.py} đặt cùng cấp với tệp dữ liệu \texttt{bodyfat.csv}, chạy trên môi trường Anaconda \nolinkurl{sltk_project}.
-    \item \textbf{Phương pháp cài đặt:} Các phép nhân ma trận, chuyển vị, nghịch đảo $(\bfsy{X}^\top \bfsy{X})^{-1}$ bằng khử Gauss--Jordan có chọn phần tử trụ, ước lượng LSE, bảng ANOVA, kiểm định $t$, $\mathrm{VIF}_j$, Nested $F$-test, khoảng tin cậy và khoảng dự báo đều được lập trình thủ công. Thư viện \texttt{scipy.stats} chỉ dùng tra phân vị tới hạn; kết quả cuối được kiểm chứng chéo tự động với \nolinkurl{numpy.linalg.lstsq} (sai số tuyệt đối tối đa $\le 2.21 \times 10^{-10}$).
-    \item \textbf{Lệnh thực thi:} Chạy \texttt{python multiple\_regression\_bodyfat.py} tại thư mục \texttt{Final/} để tự động sinh lại các bảng số liệu (\nolinkurl{outputs/results.json}, \nolinkurl{outputs/summary_tables.txt}) và 6 hình ảnh trong \nolinkurl{outputs/figures/}.
+    \item Toàn bộ tính toán nằm trong tệp \nolinkurl{multiple_regression_bodyfat.py} đặt cùng cấp với \texttt{bodyfat.csv}.
+    \item Các phép toán ma trận, nghịch đảo bằng khử Gauss--Jordan, ước lượng LSE, ANOVA, kiểm định $t$, $\mathrm{VIF}$, KTC và khoảng dự báo đều được lập trình thủ công; \texttt{scipy.stats} chỉ dùng tra phân vị tới hạn và kết quả được kiểm chứng chéo với \nolinkurl{numpy.linalg.lstsq} (sai số tối đa $\le 2.21 \times 10^{-10}$).
+    \item Chạy \texttt{python multiple\_regression\_bodyfat.py} tại thư mục \texttt{Final/} để sinh lại kết quả trong \nolinkurl{outputs/}.
 \end{itemize}

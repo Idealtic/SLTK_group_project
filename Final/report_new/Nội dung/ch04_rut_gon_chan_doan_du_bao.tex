@@ -1,10 +1,10 @@
 \section{Rút gọn mô hình, dự báo và kiểm tra giả thiết}
 
-\subsection{Lựa chọn mô hình rút gọn}
+\subsection{Lựa chọn mô hình bằng phương pháp loại lùi và so sánh}
 \begin{itemize}
-    \item Áp dụng phương pháp loại lùi (Backward Elimination) ở mức ý nghĩa $\alpha = 0.05$: tại mỗi bước, loại bỏ biến có $|t_0|$ nhỏ nhất trong kiểm định $t$ từng phần nếu $|t_0| \le t_{0.025}(n - p)$ và ước lượng lại mô hình.
-    \item Sau $9$ bước (Bảng~\ref{tab:backward}, Hình~\ref{fig:backward}), mô hình dừng lại với \textbf{4 biến giải thích}: \texttt{Weight}, \texttt{Abdomen}, \texttt{Forearm} và \texttt{Wrist}. Toàn bộ 4 biến giữ lại đều có $|t_0| > t_{0.025}(242) = 1.9698$.
-    \item Nhận xét từ Hình~\ref{fig:backward}: trong 4 bước đầu (loại \texttt{Knee}, \texttt{Height}, \texttt{Chest}, \texttt{Ankle}), $R^2_{\text{adj}}$ thậm chí tăng nhẹ từ $0.7284$ lên đỉnh $0.7320$ và $\mathrm{MSE}$ giảm từ $18.585$ xuống $18.341$. Khi tiếp tục loại tới $k = 4$, $R^2_{\text{adj}}$ chỉ giảm rất nhẹ về $0.7253$ (chênh lệch $0.0031$ so với mô hình $13$ biến), đổi lại mô hình giảm được $9$ biến đo lường.
+    \item \textbf{Quy tắc loại lùi (Backward Elimination, $\alpha = 0.05$):} Tại mỗi bước, loại biến có $|t_0|$ nhỏ nhất nếu $|t_0| \le t_{0.025}(n-p)$ rồi ước lượng lại mô hình.
+    \item Sau $9$ bước (Bảng~\ref{tab:backward}, Hình~\ref{fig:backward}), mô hình dừng lại với \textbf{4 biến}: \texttt{Weight}, \texttt{Abdomen}, \texttt{Forearm} và \texttt{Wrist}, tất cả đều thỏa $|t_0| > t_{0.025}(242) = 1.9698$.
+    \item \textbf{So sánh 3 mô hình (Bảng~\ref{tab:model_cmp}):} Mô hình rút gọn $4$ biến vượt trội hồi quy đơn \texttt{Abdomen} ($R^2_{\text{adj}}$ tăng từ $0.6550$ lên $0.7253$, $s$ giảm từ $4.8592\%$ xuống $4.3358\%$) và gần tương đương mô hình đầy đủ $13$ biến ($R^2_{\text{adj}}$ chỉ giảm $0.0031$) trong khi tiết kiệm được $9$ biến đo lường.
 \end{itemize}
 
 \begin{table}[H]
@@ -39,32 +39,17 @@
     \label{fig:backward}
 \end{figure}
 
-\subsection{Kiểm định từng phần và so sánh các mô hình}
-\begin{itemize}
-    \item \textbf{Kiểm định đồng thời nhóm $q = 9$ biến bị loại} (\texttt{Age}, \texttt{Height}, \texttt{Neck}, \texttt{Chest}, \texttt{Hip}, \texttt{Thigh}, \texttt{Knee}, \texttt{Ankle}, \texttt{Biceps}) ở mức $\alpha = 0.05$:
-    \begin{itemize}
-        \item Giả thuyết: $H_0: \beta_{\text{Age}} = \beta_{\text{Height}} = \dots = \beta_{\text{Biceps}} = 0$; $H_1:$ ít nhất một hệ số trong nhóm khác $0$.
-        \item Thống kê quan sát:
-        \[
-            f_{\text{partial}} = \frac{(\mathrm{SSE}_R - \mathrm{SSE}_F)/q}{\mathrm{MSE}_F} = \frac{(4549.4055 - 4330.3743)/9}{18.5853} = \frac{219.0312 / 9}{18.5853} = 1.3095
-        \]
-        \item Giá trị tới hạn $f_{0.05}(9, 233) = 1.9202$, miền bác bỏ $W_{0.05} = (1.9202;\,+\infty)$.
-        \item \textbf{Kết luận:} Vì $f_{\text{partial}} = 1.3095 \le 1.9202$, chưa có cơ sở bác bỏ $H_0$. Loại bỏ đồng thời 9 biến này không làm mất thông tin thống kê có ý nghĩa so với mô hình đầy đủ.
-    \end{itemize}
-    \item \textbf{So sánh 3 mô hình trên cùng tập $n = 247$ (Bảng~\ref{tab:model_cmp}):} Mô hình rút gọn $4$ biến cải thiện $R^2_{\text{adj}}$ từ $0.6550$ (hồi quy đơn \texttt{Abdomen}) lên $0.7253$ và giảm sai số chuẩn $s$ từ $4.8592\%$ xuống $4.3358\%$, đồng thời đạt độ phù hợp gần tương đương mô hình đầy đủ $13$ biến ($R^2_{\text{adj}} = 0.7284$) nhưng tinh gọn hơn hẳn.
-\end{itemize}
-
 \begin{table}[H]
 \centering
 \small
-\caption{So sánh hiệu năng giữa mô hình hồi quy đơn, rút gọn và đầy đủ ($n = 247$)}
+\caption{So sánh mô hình hồi quy đơn, rút gọn và đầy đủ ($n = 247$)}
 \label{tab:model_cmp}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{L{3.8cm} C{1.0cm} R{2.0cm} R{1.8cm} R{1.5cm} R{1.6cm} R{1.6cm} R{1.7cm}}
 \toprule
 \textbf{Mô hình} & \textbf{$k$} & \textbf{$\mathrm{SSE}$} & \textbf{$\mathrm{MSE}$} & \textbf{$s$ (\%)} & \textbf{$R^2$} & \textbf{$R^2_{\text{adj}}$} & \textbf{$f_0$} \\
 \midrule
-Đơn biến (\texttt{Abdomen}) & 1 & 5784.7905 & 23.6114 & 4.8592 & 0.6564 & 0.6550 & 467.9708 \\
+Đơn biến \texttt{Abdomen} & 1 & 5784.7905 & 23.6114 & 4.8592 & 0.6564 & 0.6550 & 467.9708 \\
 \textbf{Bội rút gọn tối ưu} & \textbf{4} & \textbf{4549.4055} & \textbf{18.7992} & \textbf{4.3358} & \textbf{0.7298} & \textbf{0.7253} & \textbf{163.3691} \\
 Bội đầy đủ & 13 & 4330.3743 & 18.5853 & 4.3111 & 0.7428 & 0.7284 & 51.7525 \\
 \bottomrule
@@ -72,35 +57,29 @@ Bội đầy đủ & 13 & 4330.3743 & 18.5853 & 4.3111 & 0.7428 & 0.7284 & 51.75
 }
 \end{table}
 
-\subsection{Phương trình và diễn giải mô hình rút gọn tối ưu}
+\subsection{Phương trình, kiểm định và diễn giải mô hình rút gọn}
 \begin{itemize}
-    \item \textbf{Quy trình tính toán trên mô hình rút gọn ($n = 247, k = 4, p = 5$):}
-    \begin{enumerate}
-        \item Lập lại ma trận thiết kế $\bfsy{X}_R \in \mathbb{R}^{247 \times 5}$ gồm cột $1$ và $4$ biến giữ lại (\texttt{Weight}, \texttt{Abdomen}, \texttt{Forearm}, \texttt{Wrist}).
-        \item Tính $\bfsy{X}_R^\top \bfsy{X}_R$, nghịch đảo $\bfsy{C}_R = (\bfsy{X}_R^\top \bfsy{X}_R)^{-1}$ bằng khử Gauss--Jordan và ước lượng $\hat{\bfsy{\beta}}_R = \bfsy{C}_R \bfsy{X}_R^\top \bfsy{y}$.
-        \item Tính $\hat{\bfsy{y}}_R$, phần dư $\bfsy{e}_R$, các tổng bình phương $\mathrm{SSR}_R = 12284.8319$, $\mathrm{SSE}_R = 4549.4055$, $\mathrm{MSE}_R = 18.7992$ ($s = 4.3358\%$) và thống kê $f_0 = 163.3691$.
-        \item Tính $\operatorname{se}(\hat{\beta}_j) = \sqrt{\mathrm{MSE}_R C_{jj}}$, $t_0$, KTC $95\%$ với $t_{0.025}(242) = 1.9698$ và $\mathrm{VIF}_j$ cho từng biến.
-    \end{enumerate}
-    \item Bảng~\ref{tab:anova_red} và Bảng~\ref{tab:reduced_coefs} trình bày kết quả kiểm định của mô hình rút gọn ($f_{0.05}(4, 242) = 2.4089$, $t_{0.025}(242) = 1.9698$).
-    \item \textbf{Phương trình hồi quy tuyến tính thực nghiệm:}
-    \[
-        \widehat{\text{BodyFat}} = -34.2872 - 0.1349\,\text{Weight} + 0.9890\,\text{Abdomen} + 0.4643\,\text{Forearm} - 1.4963\,\text{Wrist}
-    \]
-    \item \textbf{Kiểm soát đa cộng tuyến sau rút gọn:} Toàn bộ 4 biến đều có $\mathrm{VIF} < 10$ (\texttt{Weight} $= 6.851$, \texttt{Abdomen} $= 4.772$, \texttt{Wrist} $= 2.272$, \texttt{Forearm} $= 1.759$), chấm dứt tình trạng đa cộng tuyến nghiêm trọng ở mô hình đầy đủ.
-    \item \textbf{Diễn giải định lượng từng hệ số (khi giữ các biến còn lại không đổi):}
+    \item \textbf{Phương trình hồi quy thực nghiệm ($k = 4$, $p = 5$):}
+    \begin{align*}
+        \widehat{\text{BodyFat}} &= -34.2872 - 0.1349\,\text{Weight} + 0.9890\,\text{Abdomen} \\
+        &\quad + 0.4643\,\text{Forearm} - 1.4963\,\text{Wrist}
+    \end{align*}
+    \item \textbf{Kiểm định $F$ toàn mô hình (Bảng~\ref{tab:anova_red}, $\alpha = 0.05$):} Với $H_0: \beta_{\text{Weight}} = \beta_{\text{Abdomen}} = \beta_{\text{Forearm}} = \beta_{\text{Wrist}} = 0$, ta có $f_0 = 163.3691 > f_{0.05}(4, 242) = 2.4089 \Rightarrow$ bác bỏ $H_0$, mô hình có ý nghĩa thống kê rất cao.
+    \item \textbf{Kiểm định $t$ và $\mathrm{VIF}$ (Bảng~\ref{tab:reduced_coefs}):} Cả $4$ biến đều có $|t_0| > 1.9698$ và $\mathrm{VIF} < 10$ ($\mathrm{VIF}_{\max} = 6.851$), khắc phục triệt để đa cộng tuyến nghiêm trọng.
+    \item \textbf{Ý nghĩa thực tế khi giữ các biến còn lại không đổi:}
     \begin{itemize}
-        \item \texttt{Abdomen} ($\hat{\beta} = +0.9890$): Vòng bụng tăng $1\text{ cm}$ làm tỷ lệ mỡ trung bình tăng khoảng $0.989\%$. Đây là chỉ số phản ánh trực tiếp lượng mỡ nội tạng vùng bụng.
-        \item \texttt{Weight} ($\hat{\beta} = -0.1349$): Khi đã cố định chu vi bụng, cẳng tay và cổ tay, người nặng hơn $1\text{ lbs}$ có tỷ lệ mỡ trung bình giảm $0.135\%$ (do phần cân nặng tăng thêm phản ánh khối lượng cơ nạc hoặc xương).
-        \item \texttt{Forearm} ($\hat{\beta} = +0.4643$): Chu vi cẳng tay tăng $1\text{ cm}$ ứng với tỷ lệ mỡ tăng trung bình $0.464\%$.
-        \item \texttt{Wrist} ($\hat{\beta} = -1.4963$): Chu vi cổ tay (chỉ số đại diện cho khung xương) tăng $1\text{ cm}$ ứng với tỷ lệ mỡ giảm trung bình $1.496\%$.
-        \item \textbf{Hệ số chặn} ($\hat{\beta}_0 = -34.2872$): Không có ý nghĩa sinh học trực tiếp vì cân nặng và các chu vi cơ thể người không thể đồng thời bằng $0$ (điểm gốc nằm ngoài miền quan sát).
+        \item \texttt{Abdomen} ($+0.9890$): Vòng bụng tăng $1\text{ cm}$ làm tỷ lệ mỡ tăng trung bình $0.989\%$.
+        \item \texttt{Weight} ($-0.1349$): Khi cố định vòng bụng và các chu vi còn lại, cân nặng tăng $1\text{ lbs}$ làm tỷ lệ mỡ giảm trung bình $0.135\%$ vì phần tăng thêm chủ yếu thuộc khối cơ hoặc xương.
+        \item \texttt{Forearm} ($+0.4643$): Chu vi cẳng tay tăng $1\text{ cm}$ ứng với tỷ lệ mỡ tăng trung bình $0.464\%$.
+        \item \texttt{Wrist} ($-1.4963$): Chu vi cổ tay phản ánh khung xương; tăng $1\text{ cm}$ ứng với tỷ lệ mỡ giảm trung bình $1.496\%$.
+        \item \texttt{Intercept} ($-34.2872$): Không mang ý nghĩa sinh học trực tiếp vì gốc tọa độ nằm ngoài miền quan sát.
     \end{itemize}
 \end{itemize}
 
 \begin{table}[H]
 \centering
 \small
-\caption{Bảng phân tích phương sai (ANOVA) mô hình rút gọn ($k = 4$, $n = 247$)}
+\caption{Bảng ANOVA mô hình rút gọn ($k = 4$, $n = 247$)}
 \label{tab:anova_red}
 \begin{tabular}{L{3.2cm} R{2.8cm} C{2.2cm} R{2.8cm} R{2.4cm}}
 \toprule
@@ -134,8 +113,8 @@ Tổng    & 16834.2373 & 246 & & \\
 
 \subsection{Ứng dụng dự báo kèm khoảng tin cậy và khoảng dự báo}
 \begin{itemize}
-    \item Áp dụng công thức $\hat{y}_0$, khoảng tin cậy $95\%$ cho phản hồi trung bình $E(Y \mid \bfsy{x}_0)$ và khoảng dự báo $95\%$ cho cá nhân mới $y_0$ trên 3 hồ sơ thực tế tại các mức phân vị $P_{15}, P_{50}, P_{85}$ của mẫu (Bảng~\ref{tab:forecast}).
-    \item Kết quả trên Hình~\ref{fig:actual_pred} và Bảng~\ref{tab:forecast} cho thấy cả 3 giá trị thực tế đều nằm trọn trong khoảng dự báo $95\%$. Khoảng dự báo cá nhân rộng hơn nhiều (cỡ $\pm 8.59\%$) so với khoảng tin cậy của giá trị trung bình (cỡ $\pm 0.94\%$) do còn bao gồm sai số ngẫu nhiên $\varepsilon_0$ của từng cá thể riêng lẻ.
+    \item Thử nghiệm dự báo trên 3 hồ sơ thực tế tại các mức phân vị $P_{15}, P_{50}, P_{85}$ của mẫu (Bảng~\ref{tab:forecast}, Hình~\ref{fig:actual_pred}).
+    \item Cả 3 giá trị thực tế đều nằm trong khoảng dự báo $95\%$. Khoảng dự báo cá nhân rộng hơn nhiều ($\approx \pm 8.59\%$) so với KTC trung bình nhóm ($\approx \pm 0.94\%$) vì còn bao gồm sai số ngẫu nhiên $\varepsilon_0$ của từng cá thể.
 \end{itemize}
 
 \begin{table}[H]
@@ -147,9 +126,9 @@ Tổng    & 16834.2373 & 246 & & \\
 \toprule
 \textbf{Hồ sơ (Index)} & \textbf{(\texttt{Weight}, \texttt{Abd}, \texttt{Fore}, \texttt{Wrist})} & \textbf{$y$ (\%)} & \textbf{$\hat{y}_0$ (\%)} & \textbf{KTC 95\% TB} & \textbf{Khoảng dự báo 95\%} \\
 \midrule
-Thấp $P_{15}$ (157) & $(182.5,\; 90.8,\; 28.0,\; 18.6)$ & 10.00 & 16.06 & $[15.27;\; 16.85]$ & $[7.49;\; 24.64]$ \\
-TB $P_{50}$ (106)   & $(200.25,\; 102.8,\; 28.5,\; 18.1)$ & 19.30 & 26.52 & $[25.58;\; 27.46]$ & $[17.92;\; 35.11]$ \\
-Cao $P_{85}$ (57)   & $(201.25,\; 104.2,\; 30.9,\; 19.2)$ & 28.00 & 27.23 & $[26.20;\; 28.27]$ & $[18.63;\; 35.84]$ \\
+Ít mỡ $P_{15}$ (157)     & $(182.5,\; 90.8,\; 28.0,\; 18.6)$  & 10.00 & 16.06 & $[15.27;\; 16.85]$ & $[7.49;\; 24.64]$ \\
+Trung bình $P_{50}$ (106) & $(200.25,\; 102.8,\; 28.5,\; 18.1)$ & 19.30 & 26.52 & $[25.58;\; 27.46]$ & $[17.92;\; 35.11]$ \\
+Nhiều mỡ $P_{85}$ (57)   & $(201.25,\; 104.2,\; 30.9,\; 19.2)$ & 28.00 & 27.23 & $[26.20;\; 28.27]$ & $[18.63;\; 35.84]$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -161,33 +140,30 @@ Cao $P_{85}$ (57)   & $(201.25,\; 104.2,\; 30.9,\; 19.2)$ & 28.00 & 27.23 & $[26
     \label{fig:actual_pred}
 \end{figure}
 
-\subsection{Kiểm tra các giả thiết của mô hình hồi quy}
-Để khẳng định tính hợp lệ cho toàn bộ suy luận thống kê (kiểm định $F$, kiểm định $t$, Nested $F$-test và khoảng dự báo), từng điều kiện của Giả thiết 1 và Giả thiết 2 được kiểm tra đối chiếu trên cả mô hình đầy đủ ($k = 13$) và mô hình rút gọn ($k = 4$), tổng hợp trong Bảng~\ref{tab:assumptions_check}:
+\subsection{Kiểm tra các giả thiết của mô hình}
+Kết quả hậu kiểm Giả thiết 1 và Giả thiết 2 được tổng hợp trong Bảng~\ref{tab:assumptions_check} và Hình~\ref{fig:residuals}:
 \begin{itemize}
-    \item \textbf{Giả thiết 2(1) --- Mẫu ngẫu nhiên $(\bfsy{X}, \bfsy{y})$:} Đã bảo đảm từ dữ liệu cắt ngang đo trên từng cá thể độc lập và quy trình làm sạch ở Chương~1 ($247$ quan sát hợp lệ, $0$ thiếu, $0$ trùng lặp).
-    \item \textbf{Giả thiết 2(4) --- Tồn tại $(\bfsy{X}^\top \bfsy{X})^{-1}$:} Mọi biến độc lập đều có độ lệch chuẩn dương (nhỏ nhất là \texttt{Wrist} với $s = 0.92$) và hệ phương trình chuẩn khả nghịch trên cả hai mô hình khi giải bằng khử Gauss--Jordan; tình trạng đa cộng tuyến mạnh ở $k = 13$ đã chỉ ra ở Chương~3 ($\mathrm{VIF}_{\max} = 43.693$) và được khắc phục ở Mục~4.3 ($\mathrm{VIF}_{\max} = 6.851 < 10$).
-    \item \textbf{Giả thiết 1(1) và 2(3) --- Tính độc lập và không tương quan giữa các sai số:} Được đảm bảo từ bản chất dữ liệu cắt ngang đo độc lập trên $247$ nam giới khác nhau, đã kiểm tra $0$ bản ghi trùng lặp.
-    \item \textbf{Giả thiết 1(2) và 2(2) --- Kỳ vọng sai số bằng $0$ ($E(\varepsilon_i) = 0$, $E(\bfsy{\varepsilon} \mid \bfsy{X}) = \bfsy{0}$):} Trung bình phần dư xấp xỉ $0$ trên cả hai mô hình ($\bar{e} = -4.32 \times 10^{-11}$ với $k = 13$ và $\bar{e} = -2.28 \times 10^{-12}$ với $k = 4$); đồng thời biểu đồ $(\hat{y}_i, d_i)$ trên Hình~\ref{fig:residuals}b phân tán đối xứng quanh đường $0$, không xuất hiện xu hướng cong phi tuyến.
-    \item \textbf{Giả thiết 1(2) và 2(3) --- Phương sai đồng nhất ($V(\varepsilon_i) = \sigma^2$, $E(\bfsy{\varepsilon}\bfsy{\varepsilon}^\top \mid \bfsy{X}) = \sigma^2 \bfsy{I}_n$):} Các điểm $(\hat{y}_i, d_i)$ trên Hình~\ref{fig:residuals}b rải đều trong dải ổn định theo suốt miền giá trị dự báo, không có dạng hình phễu mở rộng hay thu hẹp.
-    \item \textbf{Giả thiết 1(3) --- Phân phối chuẩn ($\varepsilon_i \sim \mathrm{NID}(0, \sigma^2)$):} Biểu đồ Q-Q trên Hình~\ref{fig:residuals}a bám sát đường chuẩn lý thuyết (chỉ lệch nhẹ ở hai đuôi); tỷ lệ phần dư chuẩn hóa $|d_i| \le 2$ đạt $239/247$ ($96.76\%$, $\max |d_i| = 2.59$) với $k = 13$ và $237/247$ ($95.95\%$, $\max |d_i| = 2.43$ tại quan sát $224$; quan sát cực trị $38$ có $d = -2.18$) với $k = 4$, rất sát mức lý thuyết $95\%$ và không có quan sát nào vượt ngưỡng $\pm 3$.
+    \item \textbf{Mẫu ngẫu nhiên và độc lập:} Dữ liệu cắt ngang đo độc lập trên $247$ nam giới, không thiếu và không trùng lặp.
+    \item \textbf{Khả nghịch và đa cộng tuyến:} Ma trận $(\bfsy{X}^\top\bfsy{X})^{-1}$ tồn tại trên cả hai mô hình; đa cộng tuyến nghiêm trọng ở $k=13$ ($\mathrm{VIF}_{\max} = 43.693$) đã được xử lý ở $k=4$ ($\mathrm{VIF}_{\max} = 6.851 < 10$).
+    \item \textbf{Kỳ vọng $0$ và phương sai đồng nhất:} Trung bình phần dư xấp xỉ $0$ ($\bar{e} = -2.28 \times 10^{-12}$ ở $k=4$); trên Hình~\ref{fig:residuals}b, các điểm $(\hat{y}_i, d_i)$ phân tán đối xứng quanh đường $0$ trong dải ổn định, không có dạng phễu hay cong phi tuyến.
+    \item \textbf{Tính chuẩn của sai số:} Biểu đồ Q-Q trên Hình~\ref{fig:residuals}a bám sát đường chuẩn lý thuyết; tỷ lệ $|d_i| \le 2$ đạt $95.95\%$ ($237/247$, $\max|d_i| = 2.43$) ở $k=4$ và $96.76\%$ ($\max|d_i| = 2.59$) ở $k=13$, sát mức chuẩn $95\%$ và không có ngoại lai vượt $\pm 3$.
 \end{itemize}
 
 \begin{table}[H]
 \centering
 \small
-\caption{Tổng hợp kết quả kiểm tra Giả thiết 1 và Giả thiết 2 trên hai mô hình}
+\caption{Tổng hợp kiểm tra giả thiết hồi quy trên hai mô hình}
 \label{tab:assumptions_check}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{L{3.5cm} L{3.6cm} C{2.9cm} C{2.9cm} C{1.8cm}}
 \toprule
 \textbf{Giả thiết} & \textbf{Tiêu chuẩn kiểm tra} & \textbf{Đầy đủ ($k=13$)} & \textbf{Rút gọn ($k=4$)} & \textbf{Kết luận} \\
 \midrule
-GT 2(1) Mẫu ngẫu nhiên & Dữ liệu cắt ngang, trùng lặp & $n=247$, trùng $=0$ & $n=247$, trùng $=0$ & Đạt \\
-GT 2(4) Khả nghịch & $(\bfsy{X}^\top\bfsy{X})^{-1}$, $\mathrm{VIF}_{\max}$ & Khả nghịch, $43.693$ & Khả nghịch, $6.851$ & Đạt ($k=4$) \\
-GT 1(1), 2(3) Độc lập & Cá thể độc lập, trùng lặp & Cắt ngang, trùng $=0$ & Cắt ngang, trùng $=0$ & Đạt \\
-GT 1(2), 2(2) $E(\bfsy{\varepsilon}\mid\bfsy{X})=\bfsy{0}$ & $\bar{e}$ và đồ thị $(\hat{y}_i, d_i)$ & $-4.32\times 10^{-11}$, đối xứng & $-2.28\times 10^{-12}$, đối xứng & Đạt \\
-GT 1(2), 2(3) Phương sai & Đồ thị $(\hat{y}_i, d_i)$ & Dải ổn định, không phễu & Dải ổn định, không phễu & Đạt \\
-GT 1(3) Tính chuẩn & Q-Q plot, $|d_i|\le 2$, $\max|d_i|$ & $96.76\%$, $2.59$ & $95.95\%$, $2.43$ & Đạt \\
+Mẫu ngẫu nhiên, độc lập & Cắt ngang, trùng lặp & $n=247$, trùng $=0$ & $n=247$, trùng $=0$ & Đạt \\
+Khả nghịch, đa cộng tuyến & $(\bfsy{X}^\top\bfsy{X})^{-1}$, $\mathrm{VIF}_{\max}$ & Khả nghịch, $43.693$ & Khả nghịch, $6.851$ & Đạt ($k=4$) \\
+Kỳ vọng sai số bằng $0$ & $\bar{e}$ và đồ thị $(\hat{y}_i, d_i)$ & $-4.32\times 10^{-11}$ & $-2.28\times 10^{-12}$, đối xứng & Đạt \\
+Phương sai đồng nhất & Đồ thị $(\hat{y}_i, d_i)$ & Không vẽ riêng & Dải ổn định, không phễu & Đạt ($k=4$) \\
+Phân phối chuẩn & Q-Q plot, $|d_i|\le 2$, $\max|d_i|$ & $96.76\%$, $2.59$ & $95.95\%$, $2.43$ & Đạt \\
 \bottomrule
 \end{tabular}%
 }
